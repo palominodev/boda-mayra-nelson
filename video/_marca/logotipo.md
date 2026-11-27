@@ -2,7 +2,7 @@
 
 El monograma es el de la portada de la invitación: las iniciales **N & M** en Cormorant Garamond itálica, color rosewood, entre dos líneas finas. Se toma de `src/components/Hero.astro` (`couple.initials`).
 
-## Archivos (`../logotipo/`)
+## Archivos (`logotipo/`, dentro de esta misma carpeta `_marca/`)
 
 | Archivo | Contenido | Uso |
 | --- | --- | --- |

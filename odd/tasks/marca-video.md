@@ -18,7 +18,7 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 | T2 | S2, S5 | inline | done | `43bf31f` |
 | T3 | S2, S3, S5 | inline | done (user picked 03) | `3ec329f` |
 | T4 | S2, S3, S5 | inline | done | `5da8744` |
-| T5 | S2, S5 | inline | done; native review approved and acknowledged. Open: Resolve cannot run on this machine (GPU), the user's editor decision is pending | `a6ac361`, `6bf62e7`, `3b96f76` |
+| T5 | S2, S5 | inline | done; native review approved and acknowledged. Editor decided in L11 (Kdenlive here, Resolve on another machine) | `a6ac361`, `6bf62e7`, `3b96f76` |
 | T6 | S2, S4 | inline | done | `9b9d253` |
 
 - T1 Workspace `video/`: `AGENTS.md`, `README.md`, `.gitignore`, `_marca/README.md`, `proyectos/_plantilla/`.
@@ -43,3 +43,4 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 - L11 (2026-11-27) Round 3 by click: Kdenlive on this machine (Resolve stays for another machine); apply the second review's eight advisory findings now. Applied (`8954e22`): log order, tipografia Fecha row, duplicate `.chap .lbl` rule in artboard 03, palette map as the single CSS source of the artboard, LUT invariant checks (`check_look`, verified with a non-monotonic curve rejected), design.json note on generated artboards, photo prerequisite in build_luts.py, XML-escaped paths in the generated fontconfig.
 - L12 (2026-11-27) A third native review of the branch (`review-7e5961ecf4973e17`) was approved and acknowledged with five advisory findings. Applied: `video/AGENTS.md` now states the Kdenlive decision and lists `editor.md`. Recorded as follow-ups, not done: a shared chapter-key helper in `build.mjs`, the palette asserted against `design/system.md` from both generators, and validating every prerequisite (photos, `rsvg-convert`) before the first write so a failing run leaves the tree untouched. The Kdenlive installer for the user lives in `.temp/instalar-kdenlive.sh` (not versioned).
 - L13 (2026-11-27) A fourth native review (`review-775b17f1cf300fca`) was approved and acknowledged; its one new advisory (the project folder still described as a Resolve project) was applied in `video/AGENTS.md` and the skeleton README. The advisory cycle is closed here; the two recorded follow-ups remain.
+- L14 (2026-11-27) A fifth native review (`review-40d95e05203be697`) was approved and acknowledged. Applied: the relative paths in `tipografia.md` and `logotipo.md` (they were copied from `piezas.md`, one level deeper) and this table's T5 cell. The remaining advisory (shared chapter-key helper) is the recorded follow-up.

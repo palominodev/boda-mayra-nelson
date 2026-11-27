@@ -1,6 +1,6 @@
 # Tipografía aplicada al vídeo
 
-Dos familias, como en la invitación: **Cormorant Garamond** para nombres, títulos y numerales; **Jost** para etiquetas, fechas y texto chico. Archivos: `../assets/fonts/` (TTF con su licencia OFL).
+Dos familias, como en la invitación: **Cormorant Garamond** para nombres, títulos y numerales; **Jost** para etiquetas, fechas y texto chico. Archivos: `assets/fonts/` (TTF con su licencia OFL), dentro de esta misma carpeta `_marca/`.
 
 ## Jerarquía en pantalla
 
