@@ -83,9 +83,12 @@ if (covered.length !== PLAN.length || new Set(covered).size !== PLAN.length) {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const props = (o) => Object.entries(o).map(([k, v]) => `    <property name="${k}">${esc(String(v))}</property>`).join("\n");
 let n = 0;
+// Kdenlive links every timeline clip to the Project Bin through "kdenlive:id"; without it the
+// loader treats the clip as unreferenced and removes it.
 const clip = (service, resource, length, label, extra = {}) => {
-  const id = `producer${n++}`;
-  const body = props({ length, eof: "pause", resource, aspect_ratio: 1, mlt_service: service, mlt_image_format: "rgba", "kdenlive:clipname": label, ...extra });
+  const index = n++;
+  const id = `producer${index}`;
+  const body = props({ length, eof: "pause", resource, aspect_ratio: 1, mlt_service: service, mlt_image_format: "rgba", "kdenlive:id": index, "kdenlive:clipname": label, ...extra });
   return { id, length, xml: `  <producer id="${id}" in="0" out="${length - 1}">\n${body}\n  </producer>` };
 };
 const entries = (clips) => clips.map((c) => `    <entry producer="${c.id}" in="0" out="${c.length - 1}"/>`).join("\n");

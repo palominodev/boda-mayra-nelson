@@ -36,6 +36,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">color</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">0</property>
     <property name="kdenlive:clipname">Metraje: apertura</property>
   </producer>
   <producer id="producer1" in="0" out="179">
@@ -45,6 +46,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">color</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">1</property>
     <property name="kdenlive:clipname">Metraje: ceremonia (bajo el capítulo I y su marco)</property>
   </producer>
   <producer id="producer2" in="0" out="179">
@@ -54,6 +56,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">color</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">2</property>
     <property name="kdenlive:clipname">Metraje: cóctel (bajo el capítulo II y su marco)</property>
   </producer>
   <producer id="producer3" in="0" out="179">
@@ -63,6 +66,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">color</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">3</property>
     <property name="kdenlive:clipname">Metraje: fiesta (bajo el capítulo III y su marco)</property>
   </producer>
   <producer id="producer4" in="0" out="179">
@@ -72,6 +76,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">color</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">4</property>
     <property name="kdenlive:clipname">Foto de los novios (visible por la ventana del cierre)</property>
   </producer>
   <playlist id="playlist0">
@@ -95,6 +100,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">5</property>
     <property name="kdenlive:clipname">Apertura · apertura</property>
     <property name="ttl">1</property>
   </producer>
@@ -105,6 +111,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">6</property>
     <property name="kdenlive:clipname">Capítulo I · Ceremonia · capitulo-I-ceremonia</property>
     <property name="ttl">1</property>
   </producer>
@@ -115,6 +122,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">7</property>
     <property name="kdenlive:clipname">Metraje ceremonia (reemplazar el gris de V1) · marco</property>
     <property name="ttl">1</property>
   </producer>
@@ -125,6 +133,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">8</property>
     <property name="kdenlive:clipname">Capítulo II · Cóctel · capitulo-II-cóctel</property>
     <property name="ttl">1</property>
   </producer>
@@ -135,6 +144,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">9</property>
     <property name="kdenlive:clipname">Metraje cóctel (reemplazar el gris de V1) · marco</property>
     <property name="ttl">1</property>
   </producer>
@@ -145,6 +155,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">10</property>
     <property name="kdenlive:clipname">Capítulo III · Fiesta · capitulo-III-fiesta</property>
     <property name="ttl">1</property>
   </producer>
@@ -155,6 +166,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">11</property>
     <property name="kdenlive:clipname">Metraje fiesta (reemplazar el gris de V1) · marco</property>
     <property name="ttl">1</property>
   </producer>
@@ -165,6 +177,7 @@
     <property name="aspect_ratio">1</property>
     <property name="mlt_service">qimage</property>
     <property name="mlt_image_format">rgba</property>
+    <property name="kdenlive:id">12</property>
     <property name="kdenlive:clipname">Cierre · cierre</property>
     <property name="ttl">1</property>
   </producer>
