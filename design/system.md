@@ -6,17 +6,22 @@ The **wedding brand** is the landing set (what guests see on the invitation). Th
 
 ## Colors — landing (the wedding brand)
 
+The guest invitation pairs navy, steel blue and periwinkle with ivory grounds and decorative gold details from the printed invitation.
+
 | Token | Value | Usage | Source |
 | --- | --- | --- | --- |
-| `--color-paper` | `#F4EFE7` | Main ground (warm ivory) | `src/styles/global.css` |
-| `--color-paper-alt` | `#EBE3D7` | Alternate section ground, footer, reserved notes | `src/styles/global.css` |
-| `--color-card` | `#FBF8F3` | Raised surfaces (letter, venue, hotel, gift, dress-code cards) | `src/styles/global.css` |
-| `--color-ink` | `#2B211C` | Primary text, dark banner and floating CTA ground (13.7:1 on paper) | `src/styles/global.css` |
-| `--color-ink-soft` | `#6A5D54` | Secondary text and labels (5.0:1 on paper-alt, 5.5:1 on paper) | `src/styles/global.css` |
-| `--color-accent` | `#8A4B3E` | Rosewood: numerals, rules, links, primary CTAs (5.8:1 on paper) | `src/styles/global.css` |
-| `--color-accent-strong` | `#6E3A2F` | Hover and pressed state of accent surfaces | `src/styles/global.css` |
-| `--color-accent-soft` | `#E3B9AC` | Accent on ink grounds only (banner link, floating CTA) | `src/styles/global.css` |
-| `--color-line` | `#D8CEC1` | 1px hairlines: dividers, card and input borders | `src/styles/global.css` |
+| `--color-paper` | `#FAF7F0` | Main ground (ivory) | `src/styles/global.css` |
+| `--color-paper-alt` | `#F2ECDF` | Alternate section ground, footer, reserved notes | `src/styles/global.css` |
+| `--color-card` | `#FFFFFF` | Raised surfaces (letter, venue, hotel, gift, dress-code cards) | `src/styles/global.css` |
+| `--color-ink` | `#172649` | Navy: primary text, dark banner and floating CTA ground (13.9:1 on paper) | `src/styles/global.css` |
+| `--color-ink-soft` | `#4E6080` | Secondary text and labels (5.4:1 on paper-alt, 5.9:1 on paper) | `src/styles/global.css` |
+| `--color-accent` | `#3F5F8F` | Steel blue: numerals, rules, links, primary CTAs (6.1:1 on paper) | `src/styles/global.css` |
+| `--color-accent-strong` | `#2C4672` | Hover and pressed state of accent surfaces | `src/styles/global.css` |
+| `--color-accent-soft` | `#A4B8DB` | Periwinkle: accent on ink grounds only (banner link, floating CTA; 7.4:1 on ink) | `src/styles/global.css` |
+| `--color-gold` | `#A8833A` | Decorative ampersand, hero frame and download border; not for small text | `src/styles/global.css` |
+| `--color-line` | `#E1D6C2` | 1px hairlines: dividers, card and input borders | `src/styles/global.css` |
+
+The RSVP form, audio player and page shell (`src/components/RSVP.astro`, `src/components/AudioPlayer.astro`, `src/layouts/Layout.astro`) use the same blues as literal values.
 
 ## Colors — legacy (`/en-vivo`, admin; not the landing brand)
 
@@ -85,8 +90,21 @@ Only `opacity` and `transform` animate (no layout shift). Hidden initial states 
 
 | Component | Rule | Source |
 | --- | --- | --- |
-| `.landing` ground | paper background, ink text, Jost body; rosewood selection (`color-mix` 25% accent); focus ring 2px accent, offset 3px | `src/styles/global.css` |
+| `.landing` ground | paper background, ink text, Jost body; steel-blue selection (`color-mix` 25% accent); focus ring 2px accent, offset 3px | `src/styles/global.css` |
 | `.frame-marks` | corner registration marks drawn with gradients around a photo; host is `position: relative` and must not clip overflow | `src/styles/global.css` |
 | `SectionHeading` | roman-numeral label + tracked-caps display title + hairline + optional intro | `INDEX_UI.md` |
 | Buttons | Jost 12px medium uppercase tracking 0.2em, flat rectangle, min height 44px | `INDEX_UI.md` |
 | `.safe-bottom` | `padding-bottom: max(1rem, env(safe-area-inset-bottom))` | `src/styles/global.css` |
+
+## Logo
+
+The couple's N&M monogram (framed initials with leaf sprigs). Four colorways in `public/images/logo/`, 600px wide PNG with transparency:
+
+| File | Use |
+| --- | --- |
+| `logo-azul.png` | Default on light grounds: hero (112px) and footer (96px); source of `favicon.png` and `apple-touch-icon.png` |
+| `logo-blanco.png` | On dark grounds (ink banner, photos) |
+| `logo-grises.png` | Neutral or print contexts |
+| `logo-vino.png` | Alternate colorway; not part of the blue landing palette |
+
+The logo is decorative next to the visible couple names, so it uses an empty `alt` and `aria-hidden`.

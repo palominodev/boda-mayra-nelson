@@ -3,21 +3,21 @@
 
 <div
   id="ambient-audio-player"
-  class="fixed top-4 right-4 z-40 flex items-center gap-2 bg-white/90 backdrop-blur-md border border-[#E8E3DC] rounded-full pl-3 pr-4 py-1.5 shadow-sm transition-transform active:scale-95"
+  class="fixed top-4 right-4 z-40 flex items-center gap-2 bg-white/90 backdrop-blur-md border border-[#D5DFEC] rounded-full pl-3 pr-4 py-1.5 shadow-sm transition-transform active:scale-95"
 >
   <button
     type="button"
     id="audio-toggle-btn"
-    class="flex items-center gap-2 text-[#1C1917] hover:text-[#9A7B4F] cursor-pointer text-xs font-sans font-medium"
+    class="flex items-center gap-2 text-[#172649] hover:text-[#2C4672] cursor-pointer text-xs font-sans font-medium"
     aria-label="Reproducir música ambiental"
   >
     <!-- Visualizer / Soundwave icon -->
     <div class="flex items-end gap-0.5 h-3.5 w-3.5" id="audio-visualizer">
-      <span class="w-0.5 h-1.5 bg-[#C5A880] rounded-full transition-all"></span>
-      <span class="w-0.5 h-3 bg-[#C5A880] rounded-full transition-all"></span>
-      <span class="w-0.5 h-2 bg-[#C5A880] rounded-full transition-all"></span>
+      <span class="w-0.5 h-1.5 bg-[#3F5F8F] rounded-full transition-all"></span>
+      <span class="w-0.5 h-3 bg-[#3F5F8F] rounded-full transition-all"></span>
+      <span class="w-0.5 h-2 bg-[#3F5F8F] rounded-full transition-all"></span>
     </div>
-    <span id="audio-status-text" class="text-[11px] font-sans text-[#6B6560]">Música</span>
+    <span id="audio-status-text" class="text-[11px] font-sans text-[#4E6080]">Música</span>
   </button>
 </div>
 
@@ -73,7 +73,7 @@
         isPlaying = true;
         visualizer.classList.add('animate-pulse');
         text.textContent = 'Sonando';
-        text.classList.add('text-[#9A7B4F]');
+        text.classList.add('text-[#2C4672]');
       } catch (e) {
         console.error('Audio initialization:', e);
       }
@@ -91,7 +91,7 @@
       isPlaying = false;
       visualizer.classList.remove('animate-pulse');
       text.textContent = 'Música';
-      text.classList.remove('text-[#9A7B4F]');
+      text.classList.remove('text-[#2C4672]');
     }
   }
 

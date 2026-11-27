@@ -111,9 +111,9 @@ export const weddingConfig: WeddingConfig = {
     hashtag: '#NelsonYMayra2026',
   },
   event: {
-    dateIso: '2026-11-21T17:00:00-03:00',
-    displayDate: 'Sábado 21 de Noviembre de 2026',
-    dayOfWeek: 'SÁBADO',
+    dateIso: '2027-04-30T17:00:00-03:00',
+    displayDate: 'Viernes 30 de Abril de 2027',
+    dayOfWeek: 'VIERNES',
     city: 'Buenos Aires, Argentina',
     calendarTitle: 'Boda Nelson Montenegro y Mayra Palomino',
     calendarDescription: '¡Acompañanos a celebrar nuestra boda! Ceremonia en Basílica y Fiesta en Estancia Bella Vista.',
@@ -172,11 +172,10 @@ export const weddingConfig: WeddingConfig = {
     shoeAdvice: 'Tendremos momentos al aire libre sobre césped; sugerimos calzado con taco ancho o cómodo para caminar sin inconvenientes.',
     reservedNote: 'Agradecemos con cariño reservar los tonos blancos, marfil y beige exclusivamente para la novia.',
     swatches: [
-      { name: 'Champagne Cálido', hex: '#C5A880' },
-      { name: 'Verde Salvia', hex: '#8A9A86' },
-      { name: 'Terracota Tostado', hex: '#C99B8A' },
-      { name: 'Azul Noche', hex: '#1E293B' },
-      { name: 'Gris Carbón', hex: '#44403C' },
+      { name: 'Azul Marino', hex: '#172649' },
+      { name: 'Azul Acero', hex: '#5F7FAF' },
+      { name: 'Azul Pervinca', hex: '#A4B8DB' },
+      { name: 'Celeste Empolvado', hex: '#C7D7EA' },
     ],
   },
   gifts: {

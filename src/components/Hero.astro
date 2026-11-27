@@ -5,7 +5,11 @@ import { weddingConfig } from '../config/wedding.config';
 const { couple, event, venues } = weddingConfig;
 
 // Precomputed Google Calendar URL
-const gCalDates = '20261121T200000Z/20261122T080000Z'; // UTC approximation
+const calendarDate = (date: Date) => date.toISOString().replace(/[-:]|\.\d{3}/g, '');
+const startsAt = new Date(event.dateIso);
+const calendarStart = calendarDate(startsAt);
+const calendarEnd = calendarDate(new Date(startsAt.getTime() + 12 * 60 * 60 * 1000));
+const gCalDates = `${calendarStart}/${calendarEnd}`;
 const gCalDetails = encodeURIComponent(
   `¡Nos casamos! Ceremonia en ${venues.ceremony.name} (${venues.ceremony.address}) y Fiesta en ${venues.reception.name}.\n\nConfirmá tu asistencia en nuestra web.`
 );
@@ -14,11 +18,18 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
 ---
 
 <header class="relative pt-8 pb-16 px-6 text-center flex flex-col items-center bg-paper">
-  <!-- Ornament: initials between hairlines -->
-  <div class="flex items-center justify-center gap-3 mb-6" aria-hidden="true" data-hero style="--delay:0ms">
-    <span class="w-10 h-px bg-accent/60"></span>
-    <span class="font-display italic text-base text-accent tracking-widest">{couple.initials}</span>
-    <span class="w-10 h-px bg-accent/60"></span>
+  <!-- Couple monogram logo -->
+  <div class="flex items-center justify-center mb-6" data-hero style="--delay:0ms">
+    <img
+      src="/images/logo/logo-azul.png"
+      alt=""
+      aria-hidden="true"
+      width="112"
+      height="109"
+      class="w-28 h-auto"
+      loading="eager"
+      decoding="async"
+    />
   </div>
 
   <!-- Editorial Subtitle -->
@@ -32,7 +43,7 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
       <span class="text-[3.5rem] sm:text-6xl tracking-[0.08em] mr-[-0.08em]">{couple.groom.split(' ')[0]}</span>
       <span class="font-body text-[11px] tracking-[0.45em] mr-[-0.45em] text-ink-soft mt-2">{couple.groom.split(' ').slice(1).join(' ')}</span>
     </span>
-    <span class="font-display italic normal-case text-4xl text-accent my-2 font-light" data-hero style="--delay:340ms">&</span>
+    <span class="font-display italic normal-case text-4xl text-gold my-2 font-light" data-hero style="--delay:340ms">&</span>
     <span class="flex flex-col items-center" data-hero style="--delay:460ms">
       <span class="text-[3.5rem] sm:text-6xl tracking-[0.08em] mr-[-0.08em]">{couple.bride.split(' ')[0]}</span>
       <span class="font-body text-[11px] tracking-[0.45em] mr-[-0.45em] text-ink-soft mt-2">{couple.bride.split(' ').slice(1).join(' ')}</span>
@@ -41,11 +52,11 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
 
   <!-- Hero Photo with corner registration marks -->
   <figure class="mt-8 mb-2 flex flex-col items-center" data-hero style="--delay:580ms">
-    <div class="frame-marks w-44 h-56 group">
+    <div class="frame-marks w-44 aspect-[10/11] group [--frame-mark-color:var(--color-gold)]">
       <div class="w-full h-full overflow-hidden bg-paper-alt">
         <img
-          src="/images/hero.jpg"
-          alt="Nelson Montenegro y Mayra Palomino"
+          src="/images/hero-ninos.jpg"
+          alt="Dos niños vestidos de novios se abrazan"
           class="w-full h-full object-cover object-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
           loading="eager"
           fetchpriority="high"
@@ -97,6 +108,8 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
         <button
           type="button"
           id="btn-download-ics"
+          data-start={calendarStart}
+          data-end={calendarEnd}
           class="flex items-center gap-3 px-3 min-h-11 font-body text-xs text-ink hover:bg-paper-alt transition-colors text-left w-full cursor-pointer"
         >
           <span class="w-1.5 h-1.5 bg-accent rotate-45" aria-hidden="true"></span>
@@ -115,6 +128,13 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
         <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
       </svg>
     </a>
+    <a
+      href="/images/invitacion-nelson-mayra.jpg"
+      download="invitacion-nelson-mayra.jpg"
+      class="inline-flex items-center justify-center min-h-11 px-5 border border-gold text-ink hover:bg-paper-alt font-body text-xs font-medium tracking-[0.2em] uppercase transition-colors"
+    >
+      Descargar invitación
+    </a>
   </div>
 </header>
 
@@ -122,7 +142,7 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
   function setupCalendarDropdown() {
     const toggleBtn = document.getElementById('cal-toggle-btn');
     const menu = document.getElementById('cal-menu');
-    const downloadIcsBtn = document.getElementById('btn-download-ics');
+    const downloadIcsBtn = document.querySelector<HTMLButtonElement>('#btn-download-ics');
 
     if (!toggleBtn || !menu) return;
 
@@ -152,10 +172,10 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
           'CALSCALE:GREGORIAN',
           'METHOD:PUBLISH',
           'BEGIN:VEVENT',
-          'UID:wedding-nelson-mayra-20261121@boda.com',
+          `UID:wedding-nelson-mayra-${downloadIcsBtn.dataset.start}@boda.com`,
           'DTSTAMP:20260923T120000Z',
-          'DTSTART:20261121T200000Z',
-          'DTEND:20261122T080000Z',
+          `DTSTART:${downloadIcsBtn.dataset.start}`,
+          `DTEND:${downloadIcsBtn.dataset.end}`,
           'SUMMARY:Boda Nelson Montenegro y Mayra Palomino',
           'DESCRIPTION:Acompáñanos a celebrar nuestra boda. Ceremonia y Recepción.',
           'LOCATION:Basílica Nuestra Señora de la Merced, Reconquista 207, CABA',

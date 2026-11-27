@@ -6,12 +6,20 @@ import { weddingConfig } from '../config/wedding.config';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
   title = `${weddingConfig.couple.groom} & ${weddingConfig.couple.bride} | Nuestra Boda`,
   description = `Nos casamos el ${weddingConfig.event.displayDate}. ¡Acompañanos a celebrar nuestra unión!`,
+  image = '/og-image.jpg',
+  imageAlt = `${weddingConfig.couple.groom} y ${weddingConfig.couple.bride}, ${weddingConfig.event.displayDate}`,
 } = Astro.props;
+
+// Open Graph crawlers need absolute URLs; derive them from the request origin.
+const canonicalUrl = new URL(Astro.url.pathname, Astro.url.origin).href;
+const imageUrl = new URL(image, Astro.url.origin).href;
 ---
 
 <!doctype html>
@@ -19,8 +27,9 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#FDFBF7" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FAF7F0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -34,6 +43,19 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={`${weddingConfig.couple.groom} & ${weddingConfig.couple.bride}`} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Google Fonts Preconnect & Stylesheet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,12 +65,12 @@ const {
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#FDFBF7] text-[#1C1917] selection:bg-[#C5A880]/30 selection:text-[#1C1917] relative paper-texture min-h-screen">
+  <body class="bg-[#FAF7F0] text-[#172649] selection:bg-[#3F5F8F]/30 selection:text-[#172649] relative paper-texture min-h-screen">
     <!-- Ambient Audio Player (Opt-in) -->
     <AudioPlayer />
 
     <!-- Main content wrapper with mobile-optimized max-width -->
-    <div class="relative w-full max-w-md mx-auto min-h-screen shadow-2xl bg-[#FDFBF7] border-x border-[#E8E3DC]/60 overflow-hidden flex flex-col">
+    <div class="relative w-full max-w-md mx-auto min-h-screen shadow-2xl bg-[#FAF7F0] border-x border-[#D5DFEC]/60 overflow-hidden flex flex-col">
       <slot />
     </div>
   </body>
