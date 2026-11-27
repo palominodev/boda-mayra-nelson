@@ -13,7 +13,7 @@ Use the landing tokens (`--color-paper` … `--color-line`, `--font-display`, `-
 ## Layout
 
 - `proyectos/_plantilla/` is the empty project skeleton. New project: `cp -r video/proyectos/_plantilla video/proyectos/<nombre>`.
-- `proyectos/<nombre>/01-footage/` camera cards · `02-audio/` music, lavalier, room tone · `03-proyecto/` the Resolve project (`.drp`) and graphics sources · `04-exports/` renders.
+- `proyectos/<nombre>/01-footage/` camera cards · `02-audio/` music, lavalier, room tone · `03-proyecto/` the editor project (`.kdenlive` here, `.drp` for Resolve) and graphics sources · `04-exports/` renders.
 - `video/.gitignore` keeps footage, audio, exports and Resolve caches out of git. Never commit media; commit project files, graphics sources and docs.
 
 ## Rules
