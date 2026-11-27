@@ -1,0 +1,4 @@
+# Generated review artboards with base64 renders; the canvas reads them from disk.
+# Regenerate: node video/_marca/piezas/build.mjs && python3 video/_marca/lut/build_luts.py
+04-piezas-finales.html
+05-look-y-monograma.html

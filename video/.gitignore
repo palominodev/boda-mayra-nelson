@@ -13,3 +13,6 @@ proyectos/*/04-exports/*
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Generated look LUTs (regenerate: python3 video/_marca/lut/build_luts.py). The generator is versioned.
+_marca/lut/*.cube

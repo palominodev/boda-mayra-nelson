@@ -20,6 +20,8 @@ Para trabajar cómodo con 1080p en esta GPU, generá proxies de los clips (Proje
 
 Copiar la carpeta `video/_marca/` completa: `piezas/` (PNG y SVG), `lut/` (los dos `.cube`), `logotipo/`, `assets/fonts/` (TTF con sus licencias) y esta guía. Instalar las fuentes en esa máquina antes de abrir el editor.
 
+Los `.cube` y los tableros 04 y 05 del lienzo son datos generados y no van en git (están en disco y se regeneran con `python3 video/_marca/lut/build_luts.py` y `node video/_marca/piezas/build.mjs`).
+
 ## DaVinci Resolve (en una máquina con GPU AMD/NVIDIA de 2 GB o más y su driver)
 
 ### Proyecto
