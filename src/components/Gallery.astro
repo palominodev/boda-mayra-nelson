@@ -59,11 +59,11 @@ const galleryItems = [
         data-lightbox-loc={item.location}
       >
         <!-- Real Stock Photo -->
-        <div class={`relative overflow-hidden border border-line bg-paper-alt ${item.ratio}`}>
+        <div class={`gallery-parallax-frame relative overflow-hidden border border-line bg-paper-alt ${item.ratio}`}>
           <img
             src={item.src}
             alt={item.title}
-            class="absolute inset-0 w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-[1400ms] motion-safe:ease-editorial motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
+            class="absolute inset-0 w-full h-full object-cover motion-safe:transition-[scale] motion-safe:duration-[1400ms] motion-safe:ease-editorial motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
             loading="lazy"
           />
         </div>
@@ -108,6 +108,42 @@ const galleryItems = [
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-parallax-frame img {
+      transform: var(--gallery-photo-transform, none);
+    }
+  }
+</style>
+
+<script>
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('.gallery-parallax-frame'));
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  let pending = false;
+
+  function queueParallax() {
+    if (!motion.matches || pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const height = window.innerHeight;
+      const offsets = frames.map((frame) => {
+        const rect = frame.getBoundingClientRect();
+        const progress = (height - rect.top) / (height + rect.height);
+        return (Math.min(1, Math.max(0, progress)) * 2 - 1) * 8;
+      });
+      frames.forEach((frame, i) => {
+        frame.style.setProperty('--gallery-photo-transform', `translateY(${offsets[i]}%) scale(1.18)`);
+      });
+    });
+  }
+
+  window.addEventListener('scroll', queueParallax, { passive: true });
+  window.addEventListener('resize', queueParallax);
+  motion.addEventListener('change', queueParallax);
+  queueParallax();
+</script>
 
 <script>
   function setupGallery() {

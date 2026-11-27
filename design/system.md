@@ -81,6 +81,7 @@ Scale and roles (`INDEX_UI.md`):
 | Hero entrance | `landing-rise` 900ms: opacity 0→1, rise 16px, staggered by `--delay` | `src/styles/global.css` |
 | Frame marks draw-in | `landing-marks` 1000ms, scale 1.12→1, after 900ms | `src/styles/global.css` |
 | Scroll reveal | fade + 14px rise, 800ms, once per element; 90ms stagger, capped at 4 steps | `src/styles/global.css`, `INDEX_UI.md` |
+| Cinematic scroll parallax | The hero portrait drifts behind its frame over the first 540px in browsers with CSS scroll timelines; gallery photos drift from −8% to +8% as their frames cross the viewport | `src/components/Hero.astro`, `src/components/Gallery.astro` |
 | Timeline rail | `scaleY` 0→1 from the top, 1400ms | `src/styles/global.css` |
 | Reduced motion | every animation and transition disabled; content stays visible | `src/styles/global.css` |
 

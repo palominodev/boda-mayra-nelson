@@ -57,7 +57,7 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
         <img
           src="/images/hero-ninos.jpg"
           alt="Dos niños vestidos de novios se abrazan"
-          class="w-full h-full object-cover object-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
+          class="hero-parallax w-full h-full object-cover object-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
           loading="eager"
           fetchpriority="high"
         />
@@ -137,6 +137,23 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
     </a>
   </div>
 </header>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll(root block)) {
+      .hero-parallax {
+        animation: hero-parallax linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 540px;
+      }
+    }
+  }
+
+  @keyframes hero-parallax {
+    from { transform: translateY(0) scale(1.22); }
+    to { transform: translateY(10%) scale(1.22); }
+  }
+</style>
 
 <script>
   function setupCalendarDropdown() {
