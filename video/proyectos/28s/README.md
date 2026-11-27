@@ -12,7 +12,7 @@ Proyecto inicial ya armado con la marca, para Kdenlive (instalado en esta máqui
 ## Cómo se usa
 
 1. Abrir Kdenlive → Archivo → Abrir → este `03-proyecto/28s.kdenlive`.
-2. En V1, borrar cada marcador gris y soltar el clip real en su lugar (misma duración para no mover las piezas).
+2. En V1, borrar cada marcador gris y soltar el clip real en su lugar (misma duración para no mover las piezas). El clip tiene que **cubrir toda la ventana del marco**: escalalo y posicionalo (efecto «Transformar / Posición y tamaño») hasta que no queden bordes ni bandas; el marco de papel tapa lo que sobra.
 3. Exportar como MP4 H.264 1080×1920 (ver `../../_marca/editor.md`).
 
 ## Si el proyecto viene de un clon fresco
