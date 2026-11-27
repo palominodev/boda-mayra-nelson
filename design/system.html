@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boda Nelson &amp; Mayra — Design system</title>
+<style>
+  :root{
+    --paper:#F4EFE7;--paper-alt:#EBE3D7;--card:#FBF8F3;--ink:#2B211C;--ink-soft:#6A5D54;
+    --accent:#8A4B3E;--accent-strong:#6E3A2F;--accent-soft:#E3B9AC;--line:#D8CEC1;
+    --ease-editorial:cubic-bezier(.2,.7,.2,1);
+    --display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;
+    --body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.6}
+  .board{width:1440px;padding:56px 64px 64px}
+  .kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  h1{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:40px;line-height:1.1;margin:0 0 6px}
+  .note{color:var(--ink-soft);margin:0 0 40px;max-width:760px}
+  section{margin:0 0 40px}
+  h2{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h2 small{font-family:var(--body);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-left:12px}
+  .swatches{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
+  .swatch{border:1px solid var(--line);height:112px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;line-height:1.35}
+  .swatch code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px}
+  .swatch.dark{color:var(--paper)}
+  .legacy{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+  .legacy .swatch{height:64px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:400}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+  .scale{display:grid;gap:14px}
+  .role{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .role span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .display{font-family:var(--display)}
+  .caps{text-transform:uppercase}
+  .label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+  .btn{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;min-height:44px;line-height:44px;padding:0 22px;background:var(--accent);color:var(--paper);border:0}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .marks{position:relative;padding:10px;display:inline-block}
+  .marks::before{content:'';position:absolute;inset:0;background:
+    linear-gradient(var(--accent),var(--accent)) top left/14px 1px,linear-gradient(var(--accent),var(--accent)) top left/1px 14px,
+    linear-gradient(var(--accent),var(--accent)) top right/14px 1px,linear-gradient(var(--accent),var(--accent)) top right/1px 14px,
+    linear-gradient(var(--accent),var(--accent)) bottom left/14px 1px,linear-gradient(var(--accent),var(--accent)) bottom left/1px 14px,
+    linear-gradient(var(--accent),var(--accent)) bottom right/14px 1px,linear-gradient(var(--accent),var(--accent)) bottom right/1px 14px;
+    background-repeat:no-repeat}
+  .photo{width:240px;height:320px;background:linear-gradient(180deg,#D9A98A 0%,#8A5A4A 55%,#3A2622 100%)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .motion{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .motion div{border:1px solid var(--line);padding:12px 14px;font-size:12px}
+  .motion b{display:block;font-weight:500;font-size:13px;margin-bottom:4px}
+  .ease{width:96px;height:96px;border:1px solid var(--line);position:relative;margin-top:8px}
+  .ease::before{content:'';position:absolute;left:0;top:96px;width:96px;height:96px;transform-origin:0 0;transform:rotate(-45deg);border-top:1px dashed var(--accent)}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="board">
+  <p class="kicker">Boda Nelson Montenegro &amp; Mayra Palomino</p>
+  <h1>Design system</h1>
+  <p class="note">Tokens sincronizados de <code>src/styles/global.css</code> y las reglas de <code>INDEX_UI.md</code>. La marca del casamiento es el set de la landing; el set champagne queda solo para <code>/en-vivo</code> y admin. Los tableros muestran los sustitutos del sistema de Cormorant Garamond y Jost (cargan desde Google Fonts en el sitio).</p>
+
+  <section aria-labelledby="c1">
+    <h2 id="c1">Color <small>landing · la marca</small></h2>
+    <div class="swatches">
+      <div class="swatch" style="background:#F4EFE7"><code>paper</code><code>#F4EFE7</code></div>
+      <div class="swatch" style="background:#EBE3D7"><code>paper-alt</code><code>#EBE3D7</code></div>
+      <div class="swatch" style="background:#FBF8F3"><code>card</code><code>#FBF8F3</code></div>
+      <div class="swatch dark" style="background:#2B211C"><code>ink</code><code>#2B211C</code></div>
+      <div class="swatch dark" style="background:#6A5D54"><code>ink-soft</code><code>#6A5D54</code></div>
+      <div class="swatch dark" style="background:#8A4B3E"><code>accent</code><code>#8A4B3E</code></div>
+      <div class="swatch dark" style="background:#6E3A2F"><code>accent-strong</code><code>#6E3A2F</code></div>
+      <div class="swatch" style="background:#E3B9AC"><code>accent-soft</code><code>#E3B9AC</code></div>
+      <div class="swatch" style="background:#D8CEC1"><code>line</code><code>#D8CEC1</code></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="c2">
+    <h2 id="c2">Color <small>legacy · /en-vivo y admin, no es la marca</small></h2>
+    <div class="legacy">
+      <div class="swatch" style="background:#FDFBF7"><code>warm-bg</code></div>
+      <div class="swatch" style="background:#F9F6F0"><code>warm-surface</code></div>
+      <div class="swatch" style="background:#FFFFFF"><code>warm-card</code></div>
+      <div class="swatch dark" style="background:#1C1917"><code>espresso</code></div>
+      <div class="swatch dark" style="background:#6B6560"><code>muted-text</code></div>
+      <div class="swatch dark" style="background:#C5A880"><code>champagne</code></div>
+      <div class="swatch dark" style="background:#9A7B4F"><code>champagne-dark</code></div>
+      <div class="swatch" style="background:#E8E3DC"><code>border-warm</code></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1">Tipografía <small>Cormorant Garamond · Jost</small></h2>
+    <div class="scale">
+      <div class="role"><span>Hero wordmark</span><div class="display caps" style="font-size:60px;font-weight:300;letter-spacing:.08em;line-height:1">Nelson <em style="text-transform:none;letter-spacing:0">&amp;</em> Mayra</div></div>
+      <div class="role"><span>Section heading</span><div class="display caps" style="font-size:30px;font-weight:300;letter-spacing:.12em">Nuestra Historia</div></div>
+      <div class="role"><span>Names · quotes</span><div class="display" style="font-size:24px;font-style:italic">Estancia Bella Vista, 21 de noviembre</div></div>
+      <div class="role"><span>Section label</span><div class="label">II · Cóctel</div></div>
+      <div class="role"><span>Body</span><div style="font-size:14px;line-height:1.625;max-width:620px;color:#6A5D54">Ceremonia a las 17:00 y fiesta hasta la madrugada. Confirmá tu asistencia en nuestra web.</div></div>
+      <div class="role"><span>Button</span><div><button class="btn" type="button">Confirmar asistencia</button> <button class="btn ghost" type="button">Agendar fecha</button></div></div>
+      <div class="role"><span>Code · hashtag</span><div><code>#NelsonYMayra2026</code></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">Espacio, bordes y componentes</h2>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th scope="col">Regla</th><th scope="col">Valor</th></tr></thead>
+          <tbody>
+            <tr><td>Ritmo vertical</td><td><code>py-20 px-6</code> · 80px bloque, 24px inline</td></tr>
+            <tr><td>Divisores</td><td>1px <code>line</code>; sin sombras ni vidrio</td></tr>
+            <tr><td>Esquinas</td><td>cuadradas; botones planos</td></tr>
+            <tr><td>Marcas de registro</td><td><code>14px</code> · offset <code>10px</code> · color <code>accent</code></td></tr>
+            <tr><td>Botones</td><td>Jost 12px, tracking .2em, min 44px</td></tr>
+            <tr><td>Foco</td><td>2px accent, offset 3px</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="label" style="margin-top:0">.frame-marks</p>
+        <div class="marks"><div class="photo" role="img" aria-label="Foto enmarcada con marcas de registro en las esquinas"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="m1" style="margin-bottom:0">
+    <h2 id="m1">Movimiento <small>solo opacity y transform</small></h2>
+    <div class="motion">
+      <div><b><code>--ease-editorial</code></b><code>cubic-bezier(0.2, 0.7, 0.2, 1)</code><div class="ease" aria-hidden="true"></div></div>
+      <div><b>Hero</b>900 ms · sube 16px · aparición escalonada con <code>--delay</code></div>
+      <div><b>Reveal al scroll</b>800 ms · sube 14px · una vez · stagger 90 ms (máx. 4)</div>
+      <div><b>Riel y marcas</b>riel 1400 ms desde arriba · marcas 1000 ms tras 900 ms</div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

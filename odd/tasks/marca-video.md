@@ -14,8 +14,8 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 
 | ID | Specs | Route | Status | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | S1, S4, S5 | inline | in_progress | — |
-| T2 | S2, S5 | inline | pending | — |
+| T1 | S1, S4, S5 | inline | done | `6ab6ab4` |
+| T2 | S2, S5 | inline | in_progress | — |
 | T3 | S2, S3, S5 | inline | pending | — |
 | T4 | S2, S3, S5 | inline | pending (needs the T3 pick) | — |
 | T5 | S2, S5 | inline | pending (needs T4) | — |
