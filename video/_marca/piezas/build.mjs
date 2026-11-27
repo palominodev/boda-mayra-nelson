@@ -1,0 +1,205 @@
+#!/usr/bin/env node
+// Builds the "Marcas de registro" pieces for the wedding video.
+//
+//   node video/_marca/piezas/build.mjs
+//
+// Writes, next to this file:
+//   16x9/*.svg  9x16/*.svg   editable sources (1920x1080 and 1080x1920)
+//   16x9/*.png  9x16/*.png   renders for the timeline (transparent where the footage shows through)
+// and the review artboard design/marca-video/04-piezas-finales.html with the real renders.
+//
+// Text in vertical pieces stays inside the platform safe area (top 12 %, bottom 20 %, right 12 %).
+import { mkdirSync, writeFileSync, readFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = resolve(here, "../../..");
+const fontsConf = join(repo, "video/_marca/assets/fonts/fonts.conf");
+
+const C = {
+  paper: "#F4EFE7", paperAlt: "#EBE3D7", card: "#FBF8F3",
+  ink: "#2B211C", inkSoft: "#6A5D54", accent: "#8A4B3E", line: "#D8CEC1",
+};
+const DISPLAY = "Cormorant Garamond";
+const BODY = "Jost";
+const MONO = "ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace";
+const COUPLE = "NELSON &amp; MAYRA";
+const FILM = "PELÍCULA DEL CASAMIENTO";
+const DATE = "21 · 11 · 2026";
+const HASHTAG = "#NelsonYMayra2026";
+const CHAPTERS = [["I", "CEREMONIA"], ["II", "CÓCTEL"], ["III", "FIESTA"]];
+
+const text = (x, y, str, o = {}) => {
+  const { family = DISPLAY, weight = 300, style = "normal", size = 48, tracking = 0, fill = C.ink, anchor = "start" } = o;
+  const a = [`x="${x}"`, `y="${y}"`, `font-family="${family}"`, `font-size="${size}"`, `fill="${fill}"`, `text-anchor="${anchor}"`];
+  if (weight !== 400) a.push(`font-weight="${weight}"`);
+  if (style !== "normal") a.push(`font-style="${style}"`);
+  if (tracking) a.push(`letter-spacing="${tracking}"`);
+  return `<text ${a.join(" ")}>${str}</text>`;
+};
+
+// Corner registration marks around a rectangle (the invitation's .frame-marks).
+const marks = (x, y, w, h, { offset = 10, arm = 48, stroke = 3, color = C.accent } = {}) => {
+  const d = [];
+  for (const [cx, cy, sx, sy] of [[x - offset, y - offset, 1, 1], [x + w + offset, y - offset, -1, 1], [x - offset, y + h + offset, 1, -1], [x + w + offset, y + h + offset, -1, -1]]) {
+    d.push(`M${cx} ${cy}h${sx * arm}`, `M${cx} ${cy}v${sy * arm}`);
+  }
+  return `<path d="${d.join(" ")}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="square"/>`;
+};
+
+// Full-frame paper with a transparent window where the footage shows through.
+const frameWithWindow = (W, H, wx, wy, ww, wh, fill) =>
+  `<path fill="${fill}" fill-rule="evenodd" d="M0 0H${W}V${H}H0Z M${wx} ${wy}h${ww}v${wh}h${-ww}Z"/>`;
+
+const rect = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+const svg = (W, H, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n${body.join("\n")}\n</svg>\n`;
+
+const label = (x, y, str, size) => text(x, y, str, { family: BODY, weight: 500, size, tracking: size * 0.3, fill: C.accent });
+const small = (x, y, str, size, fill = C.inkSoft) => text(x, y, str, { family: BODY, weight: 400, size, tracking: size * 0.3, fill });
+const name = (x, y, str, size) => text(x, y, str, { style: "italic", weight: 400, size });
+
+const card = (x, y, w, h, labelSize, nameSize, withName) => [
+  rect(x, y, w, h, C.card),
+  marks(x, y, w, h, { arm: 36 }),
+  label(x + 36, y + labelSize * 2.3, "TESTIMONIO", labelSize),
+  ...(withName ? [name(x + 36, y + h - nameSize * 0.55, "Madrina", nameSize)] : []),
+];
+
+const chapter = (W, H, [numeral, title], geom) => [
+  rect(0, 0, W, H, C.paperAlt),
+  text(W / 2, geom.numY, numeral, { size: geom.numSize, fill: C.accent, anchor: "middle" }),
+  rect(W / 2 - geom.rule / 2, geom.ruleY, geom.rule, 2, C.accent),
+  text(W / 2, geom.titleY, title, { size: geom.titleSize, tracking: geom.titleSize * 0.12, anchor: "middle" }),
+];
+
+// Apertura: the footage mounted like an invitation photo, names and date underneath.
+const G16 = { W: 1920, H: 1080, win: [115, 86, 1690, 767], namesY: 945, labelY: 1002, closeWin: [518, 76, 884, 712], thanksY: 900, tagY: 955,
+  chapterGeom: { numY: 585, numSize: 320, rule: 240, ruleY: 625, titleY: 760, titleSize: 96 },
+  cardGeom: [96, 900, 640, 150] };
+const G9 = { W: 1080, H: 1920, win: [49, 154, 982, 1096], namesY: 1345, labelY: 1405, dateY: 1450, closeWin: [205, 173, 670, 1097], thanksY: 1380, tagY: 1435,
+  chapterGeom: { numY: 840, numSize: 280, rule: 240, ruleY: 880, titleY: 1000, titleSize: 72 },
+  cardGeom: [40, 1230, 620, 140] };
+
+const pieces = {
+  "16x9": (g) => ({
+    apertura: [frameWithWindow(g.W, g.H, ...g.win, C.paper), marks(...g.win), text(g.win[0], g.namesY, COUPLE, { size: 84, tracking: 6.7 }), small(g.win[0], g.labelY, `${FILM} · ${DATE}`, 26, C.accent)],
+    ...Object.fromEntries(CHAPTERS.map(([n, t], i) => [`capitulo-${n}-${t.toLowerCase()}`, chapter(g.W, g.H, [n, t], g.chapterGeom)])),
+    "nombres-tarjeta": card(...g.cardGeom, 22, 54, false),
+    "nombres-ejemplo": card(...g.cardGeom, 22, 54, true),
+    cierre: [frameWithWindow(g.W, g.H, ...g.closeWin, C.paperAlt), marks(...g.closeWin), text(g.W / 2, g.thanksY, "Gracias por acompañarnos", { style: "italic", weight: 400, size: 72, anchor: "middle" }), text(g.W / 2, g.tagY, HASHTAG, { family: MONO, weight: 400, size: 26, tracking: 2.6, fill: C.accent, anchor: "middle" })],
+  }),
+  "9x16": (g) => ({
+    apertura: [frameWithWindow(g.W, g.H, ...g.win, C.paper), marks(...g.win), text(g.win[0], g.namesY, COUPLE, { size: 60, tracking: 4.8 }), small(g.win[0], g.labelY, FILM, 22, C.accent), small(g.win[0], g.dateY, DATE, 22)],
+    ...Object.fromEntries(CHAPTERS.map(([n, t]) => [`capitulo-${n}-${t.toLowerCase()}`, chapter(g.W, g.H, [n, t], g.chapterGeom)])),
+    "nombres-tarjeta": card(...g.cardGeom, 20, 48, false),
+    "nombres-ejemplo": card(...g.cardGeom, 20, 48, true),
+    cierre: [frameWithWindow(g.W, g.H, ...g.closeWin, C.paperAlt), marks(...g.closeWin), text(g.W / 2, g.thanksY, "Gracias por acompañarnos", { style: "italic", weight: 400, size: 52, anchor: "middle" }), text(g.W / 2, g.tagY, HASHTAG, { family: MONO, weight: 400, size: 24, tracking: 2.4, fill: C.accent, anchor: "middle" })],
+  }),
+};
+
+const render = (svgPath, pngPath, width) =>
+  execFileSync("rsvg-convert", ["-w", String(width), "--format=png", "-o", pngPath, svgPath], { env: { ...process.env, FONTCONFIG_FILE: fontsConf }, stdio: ["ignore", "pipe", "pipe"] });
+
+const dataUri = (p) => `data:image/png;base64,${readFileSync(p).toString("base64")}`;
+const scratch = mkdtempSync(join(tmpdir(), "marca-video-"));
+const built = {};
+for (const [fmt, geom] of [["16x9", G16], ["9x16", G9]]) {
+  const dir = join(here, fmt);
+  mkdirSync(dir, { recursive: true });
+  built[fmt] = {};
+  for (const [name_, body] of Object.entries(pieces[fmt](geom))) {
+    const svgPath = join(dir, `${name_}.svg`);
+    writeFileSync(svgPath, svg(geom.W, geom.H, body));
+    const pngPath = join(dir, `${name_}.png`);
+    render(svgPath, pngPath, geom.W);
+    const preview = join(scratch, `${fmt}-${name_}.png`);
+    render(svgPath, preview, fmt === "16x9" ? 768 : 270);
+    built[fmt][name_] = { png: pngPath, preview };
+    console.log(`${fmt}/${name_}.svg -> png`);
+  }
+}
+
+// Review artboard with the real renders over simulated footage.
+const fx = "linear-gradient(180deg,#D8C8A8 0%,#9FA37E 50%,#4A5238 100%)";
+const shot = (fmt, name_, w, h, title, time) =>
+  `<figure><div class="shot" style="width:${w}px;height:${h}px"><img src="${dataUri(built[fmt][name_].preview)}" width="${w}" height="${h}" alt="${title}"></div><figcaption><b>${title}</b><span>${time}</span></figcaption></figure>`;
+const chapterShots = (fmt, w, h) => CHAPTERS.slice(1).map(([n, t]) => shot(fmt, `capitulo-${n}-${t.toLowerCase()}`, w, h, `Capítulo ${n} · ${t[0]}${t.slice(1).toLowerCase()}`, "3 s")).join("");
+const names = (fmt, w, h) => shot(fmt, "nombres-ejemplo", w, h, "Nombres (tarjeta + ejemplo)", "4 s");
+
+const html = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>04 · Piezas finales — Marcas de registro</title>
+<style>
+:root{--paper:#F4EFE7;--paper-alt:#EBE3D7;--ink:#2B211C;--ink-soft:#6A5D54;--accent:#8A4B3E;--line:#D8CEC1;--display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;--body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.5}
+.board{width:1440px;padding:48px 56px 56px}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:38px;line-height:1.1;margin:0 0 8px}
+.note{color:var(--ink-soft);margin:0 0 28px;max-width:1100px}
+h2{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;margin:0 0 12px}
+.row{display:flex;gap:40px;margin-bottom:28px;align-items:flex-start}
+figure{margin:0}
+.shot{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 50% 15%,rgba(255,244,214,.7) 0,transparent 70%),${fx}}
+.shot img{display:block;position:relative}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+figcaption b{font-weight:500;color:var(--ink)}
+.panel{flex:1;min-width:300px}
+.panel h3{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 10px}
+.panel ul{margin:0;padding-left:16px}
+.panel li{margin-bottom:6px}
+.panel ul + h3{margin-top:16px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<main class="board">
+<header>
+<p class="kicker">Piezas finales · dirección 03 · render real con Cormorant Garamond y Jost</p>
+<h1>Marcas de registro — piezas</h1>
+<p class="note">PNG con transparencia listos para poner en la línea de tiempo encima del metraje (la ventana deja ver la imagen) y SVG editable para cambiar cualquier dato. En vertical, todo el texto queda dentro de la zona segura de Reels, TikTok y Shorts. La apertura no lleva numeral: los numerales son de los capítulos.</p>
+</header>
+<h2>16:9 · 1920×1080</h2>
+<div class="row">
+${shot("16x9", "apertura", 302, 170, "Apertura", "4 s")}
+${shot("16x9", "capitulo-I-ceremonia", 302, 170, "Capítulo I · Ceremonia", "3 s")}
+${names("16x9", 302, 170)}
+${shot("16x9", "cierre", 302, 170, "Cierre", "6 s")}
+</div>
+<h2>9:16 · 1080×1920 · zona segura respetada</h2>
+<div class="row">
+${shot("9x16", "apertura", 170, 302, "Apertura", "4 s")}
+${shot("9x16", "capitulo-I-ceremonia", 170, 302, "Capítulo I", "3 s")}
+${names("9x16", 170, 302)}
+${shot("9x16", "cierre", 170, 302, "Cierre", "6 s")}
+<div class="panel">
+<h3>Archivos</h3>
+<ul>
+<li><code>video/_marca/piezas/16x9/</code> y <code>9x16/</code>: un <code>.svg</code> (fuente) y un <code>.png</code> (render) por pieza.</li>
+<li>Capítulos I, II y III en ambos formatos; <code>nombres-tarjeta</code> sin nombre y <code>nombres-ejemplo</code> con uno de muestra.</li>
+<li>Regenerar todo: <code>node video/_marca/piezas/build.mjs</code>.</li>
+</ul>
+<h3>Cómo se usa en Resolve</h3>
+<ul>
+<li>PNG en la pista de vídeo 2, encima del metraje; la ventana transparente enmarca la imagen.</li>
+<li>El nombre va en un Text+ encima de la tarjeta: Cormorant Garamond Italic, 54 px (16:9) o 48 px (9:16), color <code>#2B211C</code>.</li>
+<li>Las marcas se dibujan en 1000 ms y colapsan para cambiar de capítulo; el marco entra subiendo 14 px.</li>
+</ul>
+</div>
+</div>
+<h2>Capítulos II y III</h2>
+<div class="row" style="margin-bottom:0">
+${chapterShots("16x9", 226, 127)}
+${chapterShots("9x16", 95, 169)}
+</div>
+</main>
+</body>
+</html>
+`;
+writeFileSync(join(repo, "design/marca-video/04-piezas-finales.html"), html);
+console.log("design/marca-video/04-piezas-finales.html");

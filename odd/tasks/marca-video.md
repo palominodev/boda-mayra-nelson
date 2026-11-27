@@ -15,8 +15,8 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 | ID | Specs | Route | Status | Commit |
 | --- | --- | --- | --- | --- |
 | T1 | S1, S4, S5 | inline | done | `6ab6ab4` |
-| T2 | S2, S5 | inline | in_progress | — |
-| T3 | S2, S3, S5 | inline | pending | — |
+| T2 | S2, S5 | inline | done | `43bf31f` |
+| T3 | S2, S3, S5 | inline | in_progress (artboards done, awaiting the user's pick) | `3ec329f` |
 | T4 | S2, S3, S5 | inline | pending (needs the T3 pick) | — |
 | T5 | S2, S5 | inline | pending (needs T4) | — |
 | T6 | S2, S4 | inline | pending (needs T5) | — |
@@ -33,4 +33,5 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 - L1 (2026-11-27) "Ahora configura mi carpeta de proyectos de edición de vídeo y ponme a trabajar para crear mi sistema de diseño de marca, y hazlo interactivo para que yo haga clic en las opciones en su lugar"
 - L2 (2026-11-27) The first question round (it offered `~/Proyectos/edicion-video/` and `~/skills`) was cancelled. User: "todo debe gaurdarse para este proyecto" → everything inside this repo (S4).
 - L3 (2026-11-27) Round 1 answered by click → S5.
+- L5 (2026-11-27) T3: three artboards in `design/marca-video/` (01 editorial impreso, 02 cine rosewood, 03 marcas de registro), each with 16:9 and 9:16 frames. Visual check in a headless browser found and fixed: vertical titles crossing the platform safe area (01, 02) and the chapter line wrapping in 03. Canvas: http://127.0.0.1:39557/8JsYzSVZKSvpIxzEcrWe0eoCe91vdjwL/d/marca-video/ — awaiting the user's click.
 - L4 (2026-11-27) Facts: wedding date 2026-11-21 (`Hero.astro` ICS `DTSTART:20261121T200000Z`), so the video is the recap film of the day. Reception venue "Estancia Bella Vista". No video editor installed (only `ffmpeg`). Cormorant Garamond and Jost are Google Fonts, not system fonts: artboards use fallback stacks and say so.
