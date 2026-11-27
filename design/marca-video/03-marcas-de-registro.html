@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>03 · Marcas de registro</title>
+<style>:root{--paper:#F4EFE7;--paper-alt:#EBE3D7;--card:#FBF8F3;--ink:#2B211C;--ink-soft:#6A5D54;--accent:#8A4B3E;--accent-strong:#6E3A2F;--accent-soft:#E3B9AC;--line:#D8CEC1;--ease:cubic-bezier(.2,.7,.2,1);--display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;--body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--safe-c:rgba(244,239,231,.85)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.5}
+.board{width:1440px;padding:48px 56px 56px}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:38px;line-height:1.1;margin:0 0 8px}
+.tradeoff{color:var(--ink-soft);margin:0 0 28px;max-width:1060px}
+h2{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;margin:0 0 12px}
+.row16{display:grid;grid-template-columns:repeat(3,416px);gap:40px;margin-bottom:28px}
+.frame{position:relative;overflow:hidden;background:var(--paper)}
+.f16{width:416px;height:234px}
+.cap{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cap b{font-weight:500;color:var(--ink)}
+.bottom{display:grid;grid-template-columns:216px 216px 1fr 1fr;gap:40px}
+.f9{width:216px;height:384px}
+.safe{position:absolute;inset:12% 12% 20% 0;border:1px dashed var(--safe-c);pointer-events:none}
+.safe::after{content:'zona segura';position:absolute;right:6px;top:6px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--safe-c)}
+.panel h3{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 10px}
+.panel ul + h3{margin-top:16px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.sw div{height:36px;border:1px solid var(--line);position:relative}
+.sw span{position:absolute;left:6px;bottom:4px;font-size:8px;letter-spacing:.08em}
+.sw .on-dark span{color:var(--paper)}
+ul{margin:0;padding-left:16px}
+li{margin-bottom:6px}
+.lbl{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.fx{position:absolute;inset:0}
+.fx.dusk{background:radial-gradient(circle at 20% 30%,rgba(255,228,196,.6) 0 7px,transparent 8px),radial-gradient(circle at 70% 22%,rgba(255,228,196,.5) 0 5px,transparent 6px),radial-gradient(circle at 45% 70%,rgba(255,228,196,.35) 0 9px,transparent 10px),linear-gradient(180deg,#E2B89A 0%,#B97C69 45%,#5A3A33 100%)}
+.fx.hall{background:radial-gradient(circle at 30% 25%,rgba(255,214,160,.7) 0 6px,transparent 7px),radial-gradient(circle at 80% 30%,rgba(255,214,160,.6) 0 5px,transparent 6px),radial-gradient(circle at 55% 15%,rgba(255,214,160,.5) 0 8px,transparent 9px),linear-gradient(180deg,#3A2A26 0%,#1C1513 100%)}
+.fx.garden{background:radial-gradient(60% 50% at 50% 15%,rgba(255,244,214,.7) 0,transparent 70%),linear-gradient(180deg,#D8C8A8 0%,#9FA37E 50%,#4A5238 100%)}
+.mount{position:absolute;overflow:hidden}
+.m16{inset:8% 6% 21%}.m16c{inset:7% 27% 27%}.m9{inset:8% 9% 25%}.m9c{inset:9% 19% 29%}
+.marks{position:absolute;inset:-7px;pointer-events:none;background:linear-gradient(var(--accent),var(--accent)) top left/12px 1px,linear-gradient(var(--accent),var(--accent)) top left/1px 12px,linear-gradient(var(--accent),var(--accent)) top right/12px 1px,linear-gradient(var(--accent),var(--accent)) top right/1px 12px,linear-gradient(var(--accent),var(--accent)) bottom left/12px 1px,linear-gradient(var(--accent),var(--accent)) bottom left/1px 12px,linear-gradient(var(--accent),var(--accent)) bottom right/12px 1px,linear-gradient(var(--accent),var(--accent)) bottom right/1px 12px;background-repeat:no-repeat}
+.chap{position:absolute;left:6%;right:6%;bottom:3.5%;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;align-items:baseline}
+.chap .names{white-space:nowrap}
+.chap .lbl{grid-column:2;margin-left:0}
+.date9{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+.chap .num{font-family:var(--display);font-size:28px;color:var(--accent);line-height:1}
+.names{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:17px;line-height:1}
+.names i{font-style:normal;text-transform:none;letter-spacing:0}
+.chap .lbl{margin-left:auto}
+.chap9{position:absolute;left:9%;right:9%;bottom:5%;display:flex;flex-direction:column;gap:5px}
+.card{position:absolute;left:14px;bottom:14px;background:var(--card);padding:7px 12px 7px 10px}
+.card .n,.spec .n{font-family:var(--display);font-style:italic;font-size:15px;line-height:1.2}
+.thanks{font-family:var(--display);font-style:italic;font-size:18px;line-height:1.15}
+.thanks9{font-family:var(--display);font-style:italic;font-size:15px;line-height:1.15}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent)}
+.below{position:absolute;left:0;right:0;bottom:6%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.spec > div{margin-bottom:8px}
+.spec .num{font-family:var(--display);font-size:22px;color:var(--accent);margin-right:6px}
+</style>
+</head>
+<body>
+<main class="board">
+<header>
+<p class="kicker">Dirección 03 · la invitación que enmarca el recuerdo</p>
+<h1>Marcas de registro</h1>
+<p class="tradeoff">El metraje se monta como una foto de la invitación: margen de papel y marcas de registro en las esquinas, con capítulos numerados en romano (I Ceremonia, II Cóctel, III Fiesta). Es la estructura más clara y la más reconocible para los invitados, porque ya vieron esas marcas; a cambio, el margen de papel come pantalla, sobre todo en vertical.</p>
+</header>
+<h2>16:9 · 1920×1080</h2>
+<div class="row16">
+<div><div class="frame f16" style="background:var(--paper)"><div class="mount m16"><div class="fx garden"></div></div><div class="marks" style="inset:calc(8% - 7px) calc(6% - 7px) calc(21% - 7px)"></div><div class="chap"><span class="num">I</span><span class="names">Nelson <i>&amp;</i> Mayra</span><span class="lbl">Película del casamiento · 21 · 11 · 2026</span></div></div><div class="cap"><b>01 Apertura</b><span>4 s</span></div></div>
+<div><div class="frame f16"><div class="fx hall"></div><div class="card"><div class="marks" style="inset:-5px"></div><span class="lbl">Testimonio</span><div class="n">Madrina</div></div></div><div class="cap"><b>02 Nombres en pantalla</b><span>4 s</span></div></div>
+<div><div class="frame f16" style="background:var(--paper-alt)"><div class="mount m16c"><div class="fx dusk"></div></div><div class="marks" style="inset:calc(7% - 7px) calc(27% - 7px) calc(27% - 7px)"></div><div class="below"><div class="thanks">Gracias por acompañarnos</div><span class="tag">#NelsonYMayra2026</span></div></div><div class="cap"><b>03 Cierre</b><span>6 s</span></div></div>
+</div>
+<h2>9:16 · 1080×1920</h2>
+<div class="bottom">
+<div><div class="frame f9" style="background:var(--paper);--safe-c:rgba(138,75,62,.55)"><div class="mount m9"><div class="fx garden"></div></div><div class="marks" style="inset:calc(8% - 7px) calc(9% - 7px) calc(25% - 7px)"></div><div class="chap9"><div><span class="num" style="font-family:var(--display);font-size:22px;color:var(--accent);margin-right:6px">I</span><span class="names" style="font-size:14px">Nelson <i>&amp;</i> Mayra</span></div><span class="lbl">Película del casamiento</span><span class="date9">21 · 11 · 2026</span></div><div class="safe"></div></div><div class="cap"><b>Apertura</b><span>margen reducido</span></div></div>
+<div><div class="frame f9" style="background:var(--paper-alt);--safe-c:rgba(138,75,62,.55)"><div class="mount m9c"><div class="fx dusk"></div></div><div class="marks" style="inset:calc(9% - 7px) calc(19% - 7px) calc(29% - 7px)"></div><div class="below" style="bottom:8%"><div class="thanks9">Gracias por acompañarnos</div><span class="tag">#NelsonYMayra2026</span></div><div class="safe"></div></div><div class="cap"><b>Cierre</b><span>en zona segura</span></div></div>
+<div class="panel"><h3>Paleta</h3><div class="sw"><div class="" style="background:#F4EFE7"><span>paper</span></div><div class="" style="background:#FBF8F3"><span>card</span></div><div class="on-dark" style="background:#8A4B3E"><span>accent</span></div><div class="on-dark" style="background:#2B211C"><span>ink</span></div><div class="" style="background:#D8CEC1"><span>line</span></div></div><div class="spec"><h3>Tipografía</h3><div><span class="num">I</span><span class="names" style="font-size:15px">Nelson <i>&amp;</i> Mayra</span></div><div class="lbl">Ceremonia</div><div class="date" style="font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)">21 · 11 · 2026</div><div class="n">Madrina</div></div></div>
+<div class="panel"><h3>Piezas</h3><ul><li><b>Apertura (4 s):</b> metraje montado como foto, marcas en las esquinas, numeral I.</li><li><b>Capítulos:</b> numeral romano grande + título; las marcas colapsan para pasar al siguiente.</li><li><b>Nombres (4 s):</b> tarjeta de papel con marcas, nombre en itálica.</li><li><b>Cierre (6 s):</b> foto montada + "Gracias" + hashtag.</li></ul><h3>Movimiento</h3><ul><li>Las marcas se dibujan en 1000 ms (escala 1,12 → 1), igual que en la invitación.</li><li>El marco entra subiendo 14 px; el papel alterna de tono en cada capítulo.</li><li>En vertical, el margen de papel se reduce a la mitad.</li></ul></div>
+</div>
+</main>
+</body>
+</html>

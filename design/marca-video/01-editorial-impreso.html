@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>01 · Editorial impreso</title>
+<style>:root{--paper:#F4EFE7;--paper-alt:#EBE3D7;--card:#FBF8F3;--ink:#2B211C;--ink-soft:#6A5D54;--accent:#8A4B3E;--accent-strong:#6E3A2F;--accent-soft:#E3B9AC;--line:#D8CEC1;--ease:cubic-bezier(.2,.7,.2,1);--display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;--body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--safe-c:rgba(244,239,231,.85)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.5}
+.board{width:1440px;padding:48px 56px 56px}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:38px;line-height:1.1;margin:0 0 8px}
+.tradeoff{color:var(--ink-soft);margin:0 0 28px;max-width:1060px}
+h2{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;margin:0 0 12px}
+.row16{display:grid;grid-template-columns:repeat(3,416px);gap:40px;margin-bottom:28px}
+.frame{position:relative;overflow:hidden;background:var(--paper)}
+.f16{width:416px;height:234px}
+.cap{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cap b{font-weight:500;color:var(--ink)}
+.bottom{display:grid;grid-template-columns:216px 216px 1fr 1fr;gap:40px}
+.f9{width:216px;height:384px}
+.safe{position:absolute;inset:12% 12% 20% 0;border:1px dashed var(--safe-c);pointer-events:none}
+.safe::after{content:'zona segura';position:absolute;right:6px;top:6px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--safe-c)}
+.panel h3{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 10px}
+.panel ul + h3{margin-top:16px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.sw div{height:36px;border:1px solid var(--line);position:relative}
+.sw span{position:absolute;left:6px;bottom:4px;font-size:8px;letter-spacing:.08em}
+.sw .on-dark span{color:var(--paper)}
+ul{margin:0;padding-left:16px}
+li{margin-bottom:6px}
+.lbl{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.fx{position:absolute;inset:0}
+.fx.dusk{background:radial-gradient(circle at 20% 30%,rgba(255,228,196,.6) 0 7px,transparent 8px),radial-gradient(circle at 70% 22%,rgba(255,228,196,.5) 0 5px,transparent 6px),radial-gradient(circle at 45% 70%,rgba(255,228,196,.35) 0 9px,transparent 10px),linear-gradient(180deg,#E2B89A 0%,#B97C69 45%,#5A3A33 100%)}
+.fx.hall{background:radial-gradient(circle at 30% 25%,rgba(255,214,160,.7) 0 6px,transparent 7px),radial-gradient(circle at 80% 30%,rgba(255,214,160,.6) 0 5px,transparent 6px),radial-gradient(circle at 55% 15%,rgba(255,214,160,.5) 0 8px,transparent 9px),linear-gradient(180deg,#3A2A26 0%,#1C1513 100%)}
+.fx.garden{background:radial-gradient(60% 50% at 50% 15%,rgba(255,244,214,.7) 0,transparent 70%),linear-gradient(180deg,#D8C8A8 0%,#9FA37E 50%,#4A5238 100%)}
+.t-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.names{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:30px;line-height:1}
+.names i{font-style:normal;text-transform:none;letter-spacing:0}
+.rule{width:56px;height:1px;background:var(--accent)}
+.date{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+.strip{position:absolute;left:16px;bottom:16px;background:var(--paper);padding:8px 12px 8px 10px;border-left:2px solid var(--accent)}
+.strip .n,.spec .n{font-family:var(--display);font-style:italic;font-size:15px;line-height:1.2}
+.thanks{font-family:var(--display);font-style:italic;font-size:24px;line-height:1.15}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent)}
+.spec > div{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="board">
+<header>
+<p class="kicker">Dirección 01 · la invitación hecha vídeo</p>
+<h1>Editorial impreso</h1>
+<p class="tradeoff">Todo el lenguaje de la invitación pasado directo: fondo papel, nombres en Cormorant versalita ligera, líneas finas y etiquetas en Jost. Es lo más fiel a lo que los invitados ya vieron y lo más simple de producir; a cambio, el metraje convive con mucha superficie de papel y se siente menos "cine".</p>
+</header>
+<h2>16:9 · 1920×1080</h2>
+<div class="row16">
+<div><div class="frame f16" style="background:var(--paper)"><div class="t-center"><span class="lbl">Película del casamiento</span><div class="names">Nelson <i>&amp;</i> Mayra</div><span class="rule"></span><span class="date">21 · 11 · 2026</span></div></div><div class="cap"><b>01 Apertura</b><span>3 s</span></div></div>
+<div><div class="frame f16"><div class="fx hall"></div><div class="strip"><span class="lbl">Testimonio</span><div class="n">Madre de la novia</div></div></div><div class="cap"><b>02 Nombres en pantalla</b><span>4 s</span></div></div>
+<div><div class="frame f16" style="background:var(--paper-alt)"><div class="t-center"><div class="thanks">Gracias por<br>acompañarnos</div><span class="tag">#NelsonYMayra2026</span></div></div><div class="cap"><b>03 Cierre</b><span>5 s</span></div></div>
+</div>
+<h2>9:16 · 1080×1920</h2>
+<div class="bottom">
+<div><div class="frame f9" style="background:var(--paper);--safe-c:rgba(138,75,62,.55)"><div class="t-center" style="gap:7px;padding:0 14% 18% 8%"><span class="lbl">Película del casamiento</span><div class="names" style="font-size:20px;text-wrap:balance">Nelson <i>&amp;</i> Mayra</div><span class="rule"></span><span class="date">21 · 11 · 2026</span></div><div class="safe"></div></div><div class="cap"><b>Apertura</b><span>en zona segura</span></div></div>
+<div><div class="frame f9" style="background:var(--paper-alt);--safe-c:rgba(138,75,62,.55)"><div class="t-center" style="padding:0 14% 18% 8%"><div class="thanks" style="font-size:20px">Gracias por<br>acompañarnos</div><span class="tag">#NelsonYMayra2026</span></div><div class="safe"></div></div><div class="cap"><b>Cierre</b><span>en zona segura</span></div></div>
+<div class="panel"><h3>Paleta</h3><div class="sw"><div class="" style="background:#F4EFE7"><span>paper</span></div><div class="" style="background:#EBE3D7"><span>paper-alt</span></div><div class="on-dark" style="background:#2B211C"><span>ink</span></div><div class="on-dark" style="background:#6A5D54"><span>ink-soft</span></div><div class="on-dark" style="background:#8A4B3E"><span>accent</span></div></div><div class="spec"><h3>Tipografía</h3><div class="names" style="font-size:18px">Nelson <i>&amp;</i> Mayra</div><div class="lbl">Película del casamiento</div><div class="date">21 · 11 · 2026</div><div class="n">Madre de la novia</div></div></div>
+<div class="panel"><h3>Piezas</h3><ul><li><b>Apertura (3 s):</b> etiqueta → nombres → fecha, escalonados sobre papel.</li><li><b>Capítulos:</b> numeral romano + título (I Ceremonia · II Cóctel · III Fiesta) sobre papel-alt.</li><li><b>Nombres (4 s):</b> tira de papel con borde rosewood; nombre en itálica.</li><li><b>Cierre (5 s):</b> "Gracias por acompañarnos" + hashtag.</li></ul><h3>Movimiento</h3><ul><li>Entra subiendo 16 px en 900 ms con el ease editorial de la invitación.</li><li>Cortes secos entre capítulos; sin zoom ni grano.</li><li>En vertical, todo dentro de la zona segura: el bloque sube un 18 %.</li></ul></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>02 · Cine rosewood</title>
+<style>:root{--paper:#F4EFE7;--paper-alt:#EBE3D7;--card:#FBF8F3;--ink:#2B211C;--ink-soft:#6A5D54;--accent:#8A4B3E;--accent-strong:#6E3A2F;--accent-soft:#E3B9AC;--line:#D8CEC1;--ease:cubic-bezier(.2,.7,.2,1);--display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;--body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--safe-c:rgba(244,239,231,.85)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.5}
+.board{width:1440px;padding:48px 56px 56px}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.08em;font-size:38px;line-height:1.1;margin:0 0 8px}
+.tradeoff{color:var(--ink-soft);margin:0 0 28px;max-width:1060px}
+h2{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;margin:0 0 12px}
+.row16{display:grid;grid-template-columns:repeat(3,416px);gap:40px;margin-bottom:28px}
+.frame{position:relative;overflow:hidden;background:var(--paper)}
+.f16{width:416px;height:234px}
+.cap{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cap b{font-weight:500;color:var(--ink)}
+.bottom{display:grid;grid-template-columns:216px 216px 1fr 1fr;gap:40px}
+.f9{width:216px;height:384px}
+.safe{position:absolute;inset:12% 12% 20% 0;border:1px dashed var(--safe-c);pointer-events:none}
+.safe::after{content:'zona segura';position:absolute;right:6px;top:6px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--safe-c)}
+.panel h3{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 10px}
+.panel ul + h3{margin-top:16px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.sw div{height:36px;border:1px solid var(--line);position:relative}
+.sw span{position:absolute;left:6px;bottom:4px;font-size:8px;letter-spacing:.08em}
+.sw .on-dark span{color:var(--paper)}
+ul{margin:0;padding-left:16px}
+li{margin-bottom:6px}
+.lbl{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.fx{position:absolute;inset:0}
+.fx.dusk{background:radial-gradient(circle at 20% 30%,rgba(255,228,196,.6) 0 7px,transparent 8px),radial-gradient(circle at 70% 22%,rgba(255,228,196,.5) 0 5px,transparent 6px),radial-gradient(circle at 45% 70%,rgba(255,228,196,.35) 0 9px,transparent 10px),linear-gradient(180deg,#E2B89A 0%,#B97C69 45%,#5A3A33 100%)}
+.fx.hall{background:radial-gradient(circle at 30% 25%,rgba(255,214,160,.7) 0 6px,transparent 7px),radial-gradient(circle at 80% 30%,rgba(255,214,160,.6) 0 5px,transparent 6px),radial-gradient(circle at 55% 15%,rgba(255,214,160,.5) 0 8px,transparent 9px),linear-gradient(180deg,#3A2A26 0%,#1C1513 100%)}
+.fx.garden{background:radial-gradient(60% 50% at 50% 15%,rgba(255,244,214,.7) 0,transparent 70%),linear-gradient(180deg,#D8C8A8 0%,#9FA37E 50%,#4A5238 100%)}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(244,239,231,.07) 1px,transparent 0);background-size:5px 5px;pointer-events:none}
+.letterbox::before,.letterbox::after{content:'';position:absolute;left:0;right:0;height:7%;background:var(--ink);z-index:2}
+.letterbox::before{top:0}.letterbox::after{bottom:0}
+.t-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;z-index:3}
+.names-it{font-family:var(--display);font-style:italic;font-weight:400;font-size:30px;line-height:1;color:var(--paper)}
+.rule{width:80px;height:1px;background:var(--accent)}
+.date{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent-soft)}
+.bar{position:absolute;left:16px;bottom:calc(7% + 12px);background:rgba(43,33,28,.84);padding:7px 12px;z-index:3}
+.bar .n,.spec .n{font-family:var(--display);font-style:italic;font-size:15px;line-height:1.2;color:var(--paper)}
+.bar .lbl{color:var(--accent-soft)}
+.thanks{font-family:var(--display);font-style:italic;font-size:26px;line-height:1.1;color:var(--paper)}
+.mono{font-family:var(--display);font-size:11px;letter-spacing:.2em;color:var(--accent-soft)}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent-soft)}
+.spec > div{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="board">
+<header>
+<p class="kicker">Dirección 02 · la emoción del metraje</p>
+<h1>Cine rosewood</h1>
+<p class="tradeoff">El metraje manda: pantalla llena, franjas de cine, y los títulos como intertítulos en itálica sobre tinta con acentos rosewood. Es la dirección más emocional y la que mejor luce en el salón; a cambio, se aleja del papel de la invitación y exige footage bien expuesto para que la tinta no se coma la imagen.</p>
+</header>
+<h2>16:9 · 1920×1080</h2>
+<div class="row16">
+<div><div class="frame f16" style="background:var(--ink)"><div class="grain"></div><div class="t-center"><div class="names-it">Nelson &amp; Mayra</div><span class="rule"></span><span class="date">21 · 11 · 2026</span></div></div><div class="cap"><b>01 Apertura</b><span>4 s</span></div></div>
+<div><div class="frame f16 letterbox"><div class="fx dusk"></div><div class="grain"></div><div class="bar"><span class="lbl">Testimonio</span><div class="n">Amigo de la infancia</div></div></div><div class="cap"><b>02 Nombres en pantalla</b><span>4 s</span></div></div>
+<div><div class="frame f16" style="background:var(--ink)"><div class="grain"></div><div class="t-center"><div class="thanks">Gracias</div><span class="mono">N &amp; M</span><span class="tag">#NelsonYMayra2026</span></div></div><div class="cap"><b>03 Cierre</b><span>6 s</span></div></div>
+</div>
+<h2>9:16 · 1080×1920</h2>
+<div class="bottom">
+<div><div class="frame f9" style="background:var(--ink)"><div class="grain"></div><div class="t-center" style="padding:0 14% 18% 8%"><div class="names-it" style="font-size:20px;text-wrap:balance">Nelson &amp; Mayra</div><span class="rule"></span><span class="date">21 · 11 · 2026</span></div><div class="safe"></div></div><div class="cap"><b>Apertura</b><span>en zona segura</span></div></div>
+<div><div class="frame f9 letterbox"><div class="fx dusk"></div><div class="grain"></div><div class="bar" style="bottom:calc(20% + 10px)"><span class="lbl">Testimonio</span><div class="n">Amigo de la infancia</div></div><div class="safe"></div></div><div class="cap"><b>Nombres</b><span>la barra sube sobre la zona de UI</span></div></div>
+<div class="panel"><h3>Paleta</h3><div class="sw"><div class="on-dark" style="background:#2B211C"><span>ink</span></div><div class="on-dark" style="background:#8A4B3E"><span>accent</span></div><div class="" style="background:#E3B9AC"><span>accent-soft</span></div><div class="on-dark" style="background:#6E3A2F"><span>accent-strong</span></div><div class="" style="background:#F4EFE7"><span>paper</span></div></div><div class="spec"><h3>Tipografía</h3><div class="names-it" style="font-size:18px;color:var(--ink)">Nelson &amp; Mayra</div><div class="lbl" style="color:var(--accent-soft);background:var(--ink);display:inline-block;padding:2px 6px">Testimonio</div><div class="date">21 · 11 · 2026</div><div class="n" style="color:var(--ink)">Amigo de la infancia</div></div></div>
+<div class="panel"><h3>Piezas</h3><ul><li><b>Apertura (4 s):</b> nombres en itálica sobre tinta, regla rosewood y fecha.</li><li><b>Capítulos:</b> intertítulos en itálica con fundido; franjas de cine opcionales.</li><li><b>Nombres (4 s):</b> barra de tinta translúcida; etiqueta en accent-soft.</li><li><b>Cierre (6 s):</b> "Gracias", monograma N &amp; M y hashtag.</li></ul><h3>Movimiento</h3><ul><li>Fundidos a tinta de 16–24 frames entre capítulos.</li><li>Títulos por fundido lento (24 frames), sin desplazamiento.</li><li>La regla se dibuja en 1000 ms; grano sutil constante encima.</li></ul></div>
+</div>
+</main>
+</body>
+</html>

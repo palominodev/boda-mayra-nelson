@@ -1,0 +1,10 @@
+{
+  "title": "Marca en vídeo — Nelson & Mayra",
+  "brief": "Tres direcciones para llevar la identidad de la invitación (papel, tinta, rosewood; Cormorant Garamond + Jost) a la película del 21·11·2026, en 16:9 y 9:16, para editar en DaVinci Resolve.",
+  "feature": "odd/tasks/marca-video.md",
+  "artboards": [
+    { "file": "01-editorial-impreso.html", "title": "Editorial impreso", "tradeoff": "Lo más fiel a la invitación y lo más simple de producir; a cambio, mucho papel en pantalla y poco cine.", "width": 1440, "height": 1060 },
+    { "file": "02-cine-rosewood.html", "title": "Cine rosewood", "tradeoff": "Lo más emocional y lo que mejor luce en el salón; se aleja del papel y exige metraje bien expuesto.", "width": 1440, "height": 1060 },
+    { "file": "03-marcas-de-registro.html", "title": "Marcas de registro", "tradeoff": "Capítulos clarísimos y reconocibles; el margen de papel come pantalla en vertical.", "width": 1440, "height": 1060 }
+  ]
+}
