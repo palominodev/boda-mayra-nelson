@@ -22,7 +22,7 @@ Lo que pesa y se puede regenerar (footage, audio, exports, caché del editor) no
 
 ## Qué editor
 
-Esta máquina (GeForce GT 710, driver nouveau) no corre DaVinci Resolve. Las opciones y la guía completa, en `_marca/editor.md`: Kdenlive acá, o Resolve en otra máquina con el kit de `_marca/`.
+Esta máquina (GeForce GT 710, driver nouveau) no corre DaVinci Resolve; se usa **Kdenlive** (instalado). Hay un proyecto inicial ya armado en `proyectos/28s/` (vertical, 28 s) y la guía completa en `_marca/editor.md`.
 
 ## Formatos
 

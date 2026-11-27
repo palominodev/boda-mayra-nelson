@@ -104,6 +104,8 @@ const G9 = { W: 1080, H: 1920, win: [49, 154, 982, 1096], namesY: 1345, labelY: 
 const pieces = {
   "16x9": (g) => ({
     apertura: [frameWithWindow(g.W, g.H, ...g.win, C.paper), marks(...g.win), text(g.win[0], g.namesY, COUPLE, { size: 84, tracking: 6.7 }), small(g.win[0], g.labelY, `${FILM} · ${DATE}`, 26, C.accent)],
+    // The same mount without text: the footage of each chapter plays inside it.
+    marco: [frameWithWindow(g.W, g.H, ...g.win, C.paper), marks(...g.win)],
     ...Object.fromEntries(CHAPTERS.map(([n, t], i) => [`capitulo-${n}-${t.toLowerCase()}`, chapter(g.W, g.H, [n, t], g.chapterGeom)])),
     "nombres-tarjeta": card(...g.cardGeom, 22, 54, false),
     "nombres-ejemplo": card(...g.cardGeom, 22, 54, true),
@@ -111,6 +113,7 @@ const pieces = {
   }),
   "9x16": (g) => ({
     apertura: [frameWithWindow(g.W, g.H, ...g.win, C.paper), marks(...g.win), text(g.win[0], g.namesY, COUPLE, { size: 60, tracking: 4.8 }), small(g.win[0], g.labelY, FILM, 22, C.accent), small(g.win[0], g.dateY, DATE, 22)],
+    marco: [frameWithWindow(g.W, g.H, ...g.win, C.paper), marks(...g.win)],
     ...Object.fromEntries(CHAPTERS.map(([n, t]) => [`capitulo-${n}-${t.toLowerCase()}`, chapter(g.W, g.H, [n, t], g.chapterGeom)])),
     "nombres-tarjeta": card(...g.cardGeom, 20, 48, false),
     "nombres-ejemplo": card(...g.cardGeom, 20, 48, true),
@@ -229,8 +232,8 @@ ${shot("9x16", "cierre", 170, 302, "Cierre", "6 s")}
 <h3>Archivos</h3>
 <ul>
 <li><code>video/_marca/piezas/16x9/</code> y <code>9x16/</code>: un <code>.svg</code> (fuente) y un <code>.png</code> (render) por pieza.</li>
-<li>Capítulos I, II y III en ambos formatos; <code>nombres-tarjeta</code> sin nombre y <code>nombres-ejemplo</code> con uno de muestra.</li>
-<li>Regenerar todo: <code>node video/_marca/piezas/build.mjs</code>.</li>
+<li>Capítulos I, II y III en ambos formatos; <code>nombres-tarjeta</code> sin nombre, <code>nombres-ejemplo</code> con uno de muestra y <code>marco</code>, el marco solo para el metraje de cada capítulo.</li>
+<li>Regenerar todo: <code>node video/_marca/piezas/build.mjs</code>; proyecto inicial de Kdenlive: <code>node video/_marca/piezas/timeline-kdenlive.mjs video/proyectos/&lt;nombre&gt; 9x16</code>.</li>
 </ul>
 <h3>Cómo se usa en Resolve</h3>
 <ul>
