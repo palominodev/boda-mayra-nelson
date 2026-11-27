@@ -20,6 +20,7 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 | T4 | S2, S3, S5 | inline | done | `5da8744` |
 | T5 | S2, S5 | inline | done; native review approved and acknowledged. Editor decided in L11 (Kdenlive here, Resolve on another machine) | `a6ac361`, `6bf62e7`, `3b96f76` |
 | T6 | S2, S4 | inline | done | `9b9d253` |
+| T7 | S2, S3, S5 | inline | done | `8c87641` |
 
 - T1 Workspace `video/`: `AGENTS.md`, `README.md`, `.gitignore`, `_marca/README.md`, `proyectos/_plantilla/`.
 - T2 Design system sync: `design/system.md` + `design/system.html` from `src/styles/global.css` and `INDEX_UI.md`.
@@ -27,6 +28,7 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 - T4 Final pieces of direction 03 (apertura, capítulos, nombres, cierre) in both formats, SVG sources + transparent PNG.
 - T5 DaVinci Resolve deliverables: look LUTs `.cube` from the palette, monogram, editor guide, export presets.
 - T6 `video/_marca/` docs (paleta, tipografía, logotipo) and final README.
+- T7 Starter Kdenlive project for the 28 s vertical recap (`piezas/timeline-kdenlive.mjs`, `proyectos/28s/`), plus the `marco` piece (the mount without text) so chapter footage plays inside it.
 
 ## Log
 
@@ -45,3 +47,4 @@ Branch `feat/marca-video` · Delivery: `ask-on-risk` · Checks: structural (file
 - L13 (2026-11-27) A fourth native review (`review-775b17f1cf300fca`) was approved and acknowledged; its one new advisory (the project folder still described as a Resolve project) was applied in `video/AGENTS.md` and the skeleton README. The advisory cycle is closed here; the two recorded follow-ups remain.
 - L14 (2026-11-27) A fifth native review (`review-40d95e05203be697`) was approved and acknowledged. Applied: the relative paths in `tipografia.md` and `logotipo.md` (they were copied from `piezas.md`, one level deeper) and this table's T5 cell. The remaining advisory (shared chapter-key helper) is the recorded follow-up.
 - L15 (2026-11-27) `Risk: item 5 (fonts installed at user level; installer script for the human)`. Independent verification by `gentle-ai-verify` on HEAD `5b8ea8a`: status completed, 18/18 checks pass, no discrepancies — the 7 installed files are byte-identical to the committed ones, all five faces resolve from the user directory with no custom fontconfig, nothing under /usr/share/fonts, no Kdenlive/Resolve installed, no scratch leftovers, no absolute fonts path in versioned files, the installer script is syntax-valid with `pacman -S --needed --noconfirm kdenlive` as its only system-changing command and is git-excluded. Advisories from the verifier: a fontconfig package install dated 2026-11-26 predates this branch (not this work); the unrelated uncommitted wedding work in the tree is the user's.
+- L16 (2026-11-27) Round 4 by click: "Sí: proyecto inicial ya armado" with the folder name "28s" (defined in the option as short vertical clips for social media), so the project is 9:16 at 30 fps. Added the `marco` piece to both formats (the mount without text) and `timeline-kdenlive.mjs`, which writes `video/proyectos/28s/03-proyecto/28s.kdenlive`: apertura 4 s · capítulo I 3 s · marco 3 s · capítulo II 3 s · marco 3 s · capítulo III 3 s · marco 3 s · cierre 6 s, with five placeholder clips on V1 carrying the soft LUT and paths relative to the project file. Verified with melt: frames at 2.0, 5.5, 8.5, 13.3 and 24.0 s render correctly from another working directory, and the placeholder colour shifts from (106, 93, 84) to (109, 87, 75), proving the LUT is applied. Commit `8c87641`.
