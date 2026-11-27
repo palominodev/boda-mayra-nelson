@@ -17,7 +17,20 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, "../../..");
-const fontsConf = join(repo, "video/_marca/assets/fonts/fonts.conf");
+const fontsDir = join(repo, "video/_marca/assets/fonts");
+// Scratch space for the run-time fontconfig, its cache and the artboard previews.
+const scratch = mkdtempSync(join(tmpdir(), "marca-video-"));
+// Written at run time (never versioned): the brand-font directory must be this checkout's,
+// so the pieces render with the real fonts from any clone path.
+const fontsConf = join(scratch, "fonts.conf");
+writeFileSync(fontsConf, `<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+  <dir>${fontsDir}</dir>
+  <cachedir>${join(scratch, "fontconfig-cache")}</cachedir>
+</fontconfig>
+`);
 
 const C = {
   paper: "#F4EFE7", paperAlt: "#EBE3D7", card: "#FBF8F3",
@@ -103,8 +116,14 @@ const pieces = {
 const render = (svgPath, pngPath, width) =>
   execFileSync("rsvg-convert", ["-w", String(width), "--format=png", "-o", pngPath, svgPath], { env: { ...process.env, FONTCONFIG_FILE: fontsConf }, stdio: ["ignore", "pipe", "pipe"] });
 
+// Fail loudly when the brand fonts do not resolve: fontconfig skips a missing directory silently
+// and rsvg-convert would happily render substitute fonts with exit code 0.
+const resolved = execFileSync("fc-match", ["-f", "%{file}", "Cormorant Garamond:weight=light"], { env: { ...process.env, FONTCONFIG_FILE: fontsConf } }).toString().trim();
+if (!resolved.startsWith(fontsDir + "/")) {
+  throw new Error(`Brand fonts not found in ${fontsDir}: fc-match resolved ${resolved || "nothing"}. Restore the TTFs before building.`);
+}
+
 const dataUri = (p) => `data:image/png;base64,${readFileSync(p).toString("base64")}`;
-const scratch = mkdtempSync(join(tmpdir(), "marca-video-"));
 const built = {};
 for (const [fmt, geom] of [["16x9", G16], ["9x16", G9]]) {
   const dir = join(here, fmt);

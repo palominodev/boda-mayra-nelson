@@ -28,4 +28,4 @@ Las mismas piezas con el margen de papel reducido a la mitad. Todo el texto qued
 node video/_marca/piezas/build.mjs
 ```
 
-Necesita `rsvg-convert`. Usa `video/_marca/assets/fonts/fonts.conf`, así que las fuentes no hace falta instalarlas para generar las piezas. Para usarlas dentro de Resolve (Text+), sí o sí instalá las TTF de `../assets/fonts/` en el sistema.
+Necesita `rsvg-convert`. El generador escribe su propia configuración de fontconfig en tiempo de ejecución apuntando a `../assets/fonts/` de este checkout, así que las fuentes no hace falta instalarlas para generar las piezas, y falla con un error si no las encuentra en lugar de renderizar con otras. Para usarlas dentro del editor (títulos), instalá las TTF de `../assets/fonts/` en el sistema.
