@@ -3,19 +3,19 @@
   <profile description="Boda Nelson &amp; Mayra 9x16 30/1 fps" width="1080" height="1920" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="9" display_aspect_den="16" frame_rate_num="30" frame_rate_den="1" colorspace="709"/>
   <playlist id="main_bin">
     <property name="xml_retain">1</property>
-    <entry producer="producer0" in="0" out="119"/>
-    <entry producer="producer1" in="0" out="179"/>
-    <entry producer="producer2" in="0" out="179"/>
-    <entry producer="producer3" in="0" out="179"/>
-    <entry producer="producer4" in="0" out="179"/>
-    <entry producer="producer5" in="0" out="119"/>
-    <entry producer="producer6" in="0" out="89"/>
-    <entry producer="producer7" in="0" out="89"/>
-    <entry producer="producer8" in="0" out="89"/>
-    <entry producer="producer9" in="0" out="89"/>
-    <entry producer="producer10" in="0" out="89"/>
-    <entry producer="producer11" in="0" out="89"/>
-    <entry producer="producer12" in="0" out="179"/>
+    <entry producer="chain0" in="0" out="119"/>
+    <entry producer="chain1" in="0" out="179"/>
+    <entry producer="chain2" in="0" out="179"/>
+    <entry producer="chain3" in="0" out="179"/>
+    <entry producer="chain4" in="0" out="179"/>
+    <entry producer="chain5" in="0" out="119"/>
+    <entry producer="chain6" in="0" out="89"/>
+    <entry producer="chain7" in="0" out="89"/>
+    <entry producer="chain8" in="0" out="89"/>
+    <entry producer="chain9" in="0" out="89"/>
+    <entry producer="chain10" in="0" out="89"/>
+    <entry producer="chain11" in="0" out="89"/>
+    <entry producer="chain12" in="0" out="179"/>
   </playlist>
   <producer id="black" in="0" out="839">
     <property name="length">840</property>
@@ -29,7 +29,7 @@
   <playlist id="black_track">
     <entry producer="black" in="0" out="839"/>
   </playlist>
-  <producer id="producer0" in="0" out="119">
+  <chain id="chain0" out="119">
     <property name="length">120</property>
     <property name="eof">pause</property>
     <property name="resource">#6A5D54</property>
@@ -38,8 +38,8 @@
     <property name="mlt_image_format">rgba</property>
     <property name="kdenlive:id">0</property>
     <property name="kdenlive:clipname">Metraje: apertura</property>
-  </producer>
-  <producer id="producer1" in="0" out="179">
+  </chain>
+  <chain id="chain1" out="179">
     <property name="length">180</property>
     <property name="eof">pause</property>
     <property name="resource">#6A5D54</property>
@@ -48,8 +48,8 @@
     <property name="mlt_image_format">rgba</property>
     <property name="kdenlive:id">1</property>
     <property name="kdenlive:clipname">Metraje: ceremonia (bajo el capítulo I y su marco)</property>
-  </producer>
-  <producer id="producer2" in="0" out="179">
+  </chain>
+  <chain id="chain2" out="179">
     <property name="length">180</property>
     <property name="eof">pause</property>
     <property name="resource">#6A5D54</property>
@@ -58,8 +58,8 @@
     <property name="mlt_image_format">rgba</property>
     <property name="kdenlive:id">2</property>
     <property name="kdenlive:clipname">Metraje: cóctel (bajo el capítulo II y su marco)</property>
-  </producer>
-  <producer id="producer3" in="0" out="179">
+  </chain>
+  <chain id="chain3" out="179">
     <property name="length">180</property>
     <property name="eof">pause</property>
     <property name="resource">#6A5D54</property>
@@ -68,8 +68,8 @@
     <property name="mlt_image_format">rgba</property>
     <property name="kdenlive:id">3</property>
     <property name="kdenlive:clipname">Metraje: fiesta (bajo el capítulo III y su marco)</property>
-  </producer>
-  <producer id="producer4" in="0" out="179">
+  </chain>
+  <chain id="chain4" out="179">
     <property name="length">180</property>
     <property name="eof">pause</property>
     <property name="resource">#6A5D54</property>
@@ -78,14 +78,14 @@
     <property name="mlt_image_format">rgba</property>
     <property name="kdenlive:id">4</property>
     <property name="kdenlive:clipname">Foto de los novios (visible por la ventana del cierre)</property>
-  </producer>
+  </chain>
   <playlist id="playlist0">
     <property name="kdenlive:track_name">V1 · Metraje (reemplazar los grises)</property>
-    <entry producer="producer0" in="0" out="119"/>
-    <entry producer="producer1" in="0" out="179"/>
-    <entry producer="producer2" in="0" out="179"/>
-    <entry producer="producer3" in="0" out="179"/>
-    <entry producer="producer4" in="0" out="179"/>
+    <entry producer="chain0" in="0" out="119"/>
+    <entry producer="chain1" in="0" out="179"/>
+    <entry producer="chain2" in="0" out="179"/>
+    <entry producer="chain3" in="0" out="179"/>
+    <entry producer="chain4" in="0" out="179"/>
     <filter id="filter_lut" out="839">
     <property name="mlt_service">avfilter.lut3d</property>
     <property name="av.file">../../../_marca/lut/papel-rosewood-suave.cube</property>
@@ -93,7 +93,7 @@
     <property name="kdenlive:clipname">Look papel/rosewood suave</property>
     </filter>
   </playlist>
-  <producer id="producer5" in="0" out="119">
+  <chain id="chain5" out="119">
     <property name="length">120</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/apertura.png</property>
@@ -103,8 +103,8 @@
     <property name="kdenlive:id">5</property>
     <property name="kdenlive:clipname">Apertura · apertura</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer6" in="0" out="89">
+  </chain>
+  <chain id="chain6" out="89">
     <property name="length">90</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/capitulo-I-ceremonia.png</property>
@@ -114,8 +114,8 @@
     <property name="kdenlive:id">6</property>
     <property name="kdenlive:clipname">Capítulo I · Ceremonia · capitulo-I-ceremonia</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer7" in="0" out="89">
+  </chain>
+  <chain id="chain7" out="89">
     <property name="length">90</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/marco.png</property>
@@ -125,8 +125,8 @@
     <property name="kdenlive:id">7</property>
     <property name="kdenlive:clipname">Metraje ceremonia (reemplazar el gris de V1) · marco</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer8" in="0" out="89">
+  </chain>
+  <chain id="chain8" out="89">
     <property name="length">90</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/capitulo-II-cóctel.png</property>
@@ -136,8 +136,8 @@
     <property name="kdenlive:id">8</property>
     <property name="kdenlive:clipname">Capítulo II · Cóctel · capitulo-II-cóctel</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer9" in="0" out="89">
+  </chain>
+  <chain id="chain9" out="89">
     <property name="length">90</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/marco.png</property>
@@ -147,8 +147,8 @@
     <property name="kdenlive:id">9</property>
     <property name="kdenlive:clipname">Metraje cóctel (reemplazar el gris de V1) · marco</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer10" in="0" out="89">
+  </chain>
+  <chain id="chain10" out="89">
     <property name="length">90</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/capitulo-III-fiesta.png</property>
@@ -158,8 +158,8 @@
     <property name="kdenlive:id">10</property>
     <property name="kdenlive:clipname">Capítulo III · Fiesta · capitulo-III-fiesta</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer11" in="0" out="89">
+  </chain>
+  <chain id="chain11" out="89">
     <property name="length">90</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/marco.png</property>
@@ -169,8 +169,8 @@
     <property name="kdenlive:id">11</property>
     <property name="kdenlive:clipname">Metraje fiesta (reemplazar el gris de V1) · marco</property>
     <property name="ttl">1</property>
-  </producer>
-  <producer id="producer12" in="0" out="179">
+  </chain>
+  <chain id="chain12" out="179">
     <property name="length">180</property>
     <property name="eof">pause</property>
     <property name="resource">../../../_marca/piezas/9x16/cierre.png</property>
@@ -180,17 +180,17 @@
     <property name="kdenlive:id">12</property>
     <property name="kdenlive:clipname">Cierre · cierre</property>
     <property name="ttl">1</property>
-  </producer>
+  </chain>
   <playlist id="playlist1">
     <property name="kdenlive:track_name">V2 · Piezas de marca</property>
-    <entry producer="producer5" in="0" out="119"/>
-    <entry producer="producer6" in="0" out="89"/>
-    <entry producer="producer7" in="0" out="89"/>
-    <entry producer="producer8" in="0" out="89"/>
-    <entry producer="producer9" in="0" out="89"/>
-    <entry producer="producer10" in="0" out="89"/>
-    <entry producer="producer11" in="0" out="89"/>
-    <entry producer="producer12" in="0" out="179"/>
+    <entry producer="chain5" in="0" out="119"/>
+    <entry producer="chain6" in="0" out="89"/>
+    <entry producer="chain7" in="0" out="89"/>
+    <entry producer="chain8" in="0" out="89"/>
+    <entry producer="chain9" in="0" out="89"/>
+    <entry producer="chain10" in="0" out="89"/>
+    <entry producer="chain11" in="0" out="89"/>
+    <entry producer="chain12" in="0" out="179"/>
   </playlist>
   <tractor id="tractor0" title="Boda Nelson &amp; Mayra · 28s" in="0" out="839">
     <track producer="black_track"/>
