@@ -6,6 +6,7 @@
     { "file": "01-editorial-impreso.html", "title": "Editorial impreso", "tradeoff": "Lo más fiel a la invitación y lo más simple de producir; a cambio, mucho papel en pantalla y poco cine.", "width": 1440, "height": 1060 },
     { "file": "02-cine-rosewood.html", "title": "Cine rosewood", "tradeoff": "Lo más emocional y lo que mejor luce en el salón; se aleja del papel y exige metraje bien expuesto.", "width": 1440, "height": 1060 },
     { "file": "03-marcas-de-registro.html", "title": "Marcas de registro", "tradeoff": "Capítulos clarísimos y reconocibles; el margen de papel come pantalla en vertical.", "width": 1440, "height": 1060 },
-    { "file": "04-piezas-finales.html", "title": "Piezas finales — Marcas de registro", "tradeoff": "Render real de la dirección elegida con las fuentes de la marca; la apertura no lleva numeral y el vertical respeta la zona segura.", "width": 1440, "height": 1080 }
+    { "file": "04-piezas-finales.html", "title": "Piezas finales — Marcas de registro", "tradeoff": "Render real de la dirección elegida con las fuentes de la marca; la apertura no lleva numeral y el vertical respeta la zona segura.", "width": 1440, "height": 1080 },
+    { "file": "05-look-y-monograma.html", "title": "Look de color y monograma", "tradeoff": "Dos LUT papel/rosewood sobre las fotos reales y el monograma N & M de la invitación; el marcado exige footage bien expuesto.", "width": 1440, "height": 1084 }
   ]
 }

@@ -122,6 +122,24 @@ for (const [fmt, geom] of [["16x9", G16], ["9x16", G9]]) {
   }
 }
 
+// Monogram: the invitation's "N & M" ornament (Hero.astro), with and without hairlines.
+const logoDir = join(repo, "video/_marca/logotipo");
+mkdirSync(logoDir, { recursive: true });
+const hairlines = (W, H, lineW) => [
+  `<rect x="0" y="${H / 2 - 1}" width="${lineW}" height="2" fill="${C.accent}" fill-opacity="0.6"/>`,
+  `<rect x="${W - lineW}" y="${H / 2 - 1}" width="${lineW}" height="2" fill="${C.accent}" fill-opacity="0.6"/>`,
+  text(W / 2, H / 2 + 68, "N &amp; M", { style: "italic", weight: 400, size: 200, tracking: 20, fill: C.accent, anchor: "middle" }),
+];
+for (const [name_, W, H, body] of [
+  ["monograma", 1200, 320, [text(600, 228, "N &amp; M", { style: "italic", weight: 400, size: 200, tracking: 20, fill: C.accent, anchor: "middle" })]],
+  ["monograma-con-lineas", 1920, 320, hairlines(1920, 320, 500)],
+]) {
+  const svgPath = join(logoDir, `${name_}.svg`);
+  writeFileSync(svgPath, svg(W, H, body));
+  render(svgPath, join(logoDir, `${name_}.png`), W);
+  console.log(`logotipo/${name_}.svg -> png`);
+}
+
 // Review artboard with the real renders over simulated footage.
 const fx = "linear-gradient(180deg,#D8C8A8 0%,#9FA37E 50%,#4A5238 100%)";
 const shot = (fmt, name_, w, h, title, time) =>
