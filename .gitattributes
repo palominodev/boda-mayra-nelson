@@ -1,0 +1,6 @@
+# Generated data: review the generator, not the output.
+# video/_marca/lut/*.cube -> video/_marca/lut/build_luts.py
+# 04/05 artboards (base64-embedded renders) -> video/_marca/piezas/build.mjs and video/_marca/lut/build_luts.py
+video/_marca/lut/*.cube -diff
+design/marca-video/04-piezas-finales.html -diff
+design/marca-video/05-look-y-monograma.html -diff
