@@ -11,6 +11,7 @@ and the review artboard design/marca-video/05-look-y-monograma.html (it embeds t
 monogram renders from video/_marca/logotipo/, so run piezas/build.mjs first).
 
 Needs numpy and Pillow (the previews interpolate the LUT over the project photos).
+The previews read public/images/hero.jpg and public/images/venue-reception.jpg from the repository.
 """
 import base64
 import io
@@ -75,6 +76,20 @@ def build_lut(p):
     return lut, lines
 
 
+def check_look(name, lut):
+    """Pin the look's invariants: outputs in 0..1, a monotonic gray axis, and a warm white
+    that never flips hue (the defect hit once during development)."""
+    if lut.min() < 0 or lut.max() > 1:
+        raise ValueError(f"{name}: output outside 0..1")
+    gray = lut[range(N), range(N), range(N)]
+    luma = gray @ [0.2126, 0.7152, 0.0722]
+    if np.any(np.diff(luma) < -1e-9):
+        raise ValueError(f"{name}: the gray axis is not monotonic")
+    r, g, b = gray[-1]
+    if not (r >= g >= b):
+        raise ValueError(f"{name}: white flips hue (r, g, b = {r:.3f}, {g:.3f}, {b:.3f})")
+
+
 def write_cube(name, lines):
     header = [
         f"# Created by build_luts.py — Boda Nelson & Mayra ({name})",
@@ -120,6 +135,7 @@ def file_b64(path):
 luts = {}
 for name, params in LOOKS.items():
     lut, lines = build_lut(params)
+    check_look(name, lut)
     write_cube(name, lines)
     luts[name] = lut
     print(f"{name}.cube: {len(lines)} entries")
@@ -130,7 +146,10 @@ photos = [
 ]
 rows = []
 for path, width, label in photos:
-    im = Image.open(os.path.join(REPO, path)).convert("RGB")
+    photo = os.path.join(REPO, path)
+    if not os.path.exists(photo):
+        raise SystemExit(f"Missing {path}: the artboard previews use the repository photos")
+    im = Image.open(photo).convert("RGB")
     height = round(width * im.height / im.width)
     arr = np.asarray(im.resize((width, height), Image.LANCZOS)).astype(np.float64) / 255.0
     tiles = [("Antes", jpeg_b64(arr))]

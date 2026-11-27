@@ -1,6 +1,6 @@
 {
   "title": "Marca en vídeo — Nelson & Mayra",
-  "brief": "Tres direcciones para llevar la identidad de la invitación (papel, tinta, rosewood; Cormorant Garamond + Jost) a la película del 21·11·2026, en 16:9 y 9:16, para editar en DaVinci Resolve.",
+  "brief": "Tres direcciones para llevar la identidad de la invitación (papel, tinta, rosewood; Cormorant Garamond + Jost) a la película del 21·11·2026, en 16:9 y 9:16. Los tableros 04 y 05 se generan con los scripts de video/_marca (no van en git; ver design/marca-video/.gitignore).",
   "feature": "odd/tasks/marca-video.md",
   "artboards": [
     { "file": "01-editorial-impreso.html", "title": "Editorial impreso", "tradeoff": "Lo más fiel a la invitación y lo más simple de producir; a cambio, mucho papel en pantalla y poco cine.", "width": 1440, "height": 1060 },

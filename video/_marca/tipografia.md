@@ -10,7 +10,7 @@ Los tamaños son para timeline 1920×1080 (16:9) y 1080×1920 (9:16), tal como l
 | --- | --- | --- | --- | --- |
 | Nombres (apertura) | Cormorant Garamond Light (300), versalitas | 84 px | 60 px | tracking 0,08 em; tinta |
 | Etiqueta (película, capítulo) | Jost Regular (400), versalitas | 26 px | 22 px | tracking 0,3 em; rosewood |
-| Fecha | Jost Regular (400), versalitas | 26 px | 22 px | tracking 0,3 em; tinta suave |
+| Fecha | Jost Regular (400), versalitas | va dentro de la etiqueta: "PELÍCULA DEL CASAMIENTO · 21 · 11 · 2026", 26 px, rosewood | 22 px, aparte | tracking 0,3 em; tinta suave (solo en 9:16) |
 | Numeral de capítulo | Cormorant Garamond Light (300) | 320 px | 280 px | rosewood; centrado |
 | Título de capítulo | Cormorant Garamond Light (300), versalitas | 96 px | 72 px | tracking 0,12 em; tinta; centrado |
 | Nombre en pantalla | Cormorant Garamond Italic (400) | 54 px | 48 px | tinta; sobre la tarjeta |

@@ -4,6 +4,8 @@ Todo lo que hace falta para editar con la marca, en cualquier máquina: primero 
 
 ## Esta máquina: qué puede y qué no
 
+Decisión (2026-11-27): **Kdenlive en esta máquina**; DaVinci Resolve queda para otra máquina con el kit de `video/_marca/`.
+
 - GPU: NVIDIA GeForce GT 710 (GK208B, 1–2 GB) con el driver libre `nouveau`; no está instalado el driver de NVIDIA.
 - **DaVinci Resolve no va a funcionar acá.** Pide el driver propietario (CUDA/OpenCL) y una GPU de 2 GB como mínimo; la GT 710 quedó fuera de los drivers actuales de NVIDIA (solo la rama legacy 470). Además, la versión gratuita de Resolve en Linux no lee H.264, H.265 ni AAC, que es lo que graban teléfonos y cámaras: en Linux eso requiere Studio o transcodificar el material.
 - **Kdenlive sí.** Es gratis, está en los repos oficiales de Arch, decodifica por CPU, abre H.264/AAC, acepta LUT `.cube` (efecto "LUT (3D)"), PNG con transparencia y títulos con las fuentes instaladas.

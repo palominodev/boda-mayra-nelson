@@ -21,6 +21,9 @@ const fontsDir = join(repo, "video/_marca/assets/fonts");
 // Scratch space for the run-time fontconfig, its cache and the artboard previews.
 const scratch = mkdtempSync(join(tmpdir(), "marca-video-"));
 process.on("exit", () => rmSync(scratch, { recursive: true, force: true }));
+// XML text escaping, shared by the generated fontconfig and the SVG text helper.
+const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 // Written at run time (never versioned): the brand-font directory must be this checkout's,
 // so the pieces render with the real fonts from any clone path.
 const fontsConf = join(scratch, "fonts.conf");
@@ -28,8 +31,8 @@ writeFileSync(fontsConf, `<?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
 <fontconfig>
   <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
-  <dir>${fontsDir}</dir>
-  <cachedir>${join(scratch, "fontconfig-cache")}</cachedir>
+  <dir>${xml(fontsDir)}</dir>
+  <cachedir>${xml(join(scratch, "fontconfig-cache"))}</cachedir>
 </fontconfig>
 `);
 
@@ -47,8 +50,6 @@ const HASHTAG = "#NelsonYMayra2026";
 const CHAPTERS = [["I", "CEREMONIA"], ["II", "CÓCTEL"], ["III", "FIESTA"]];
 
 // Plain text in, XML-escaped out: callers never pre-escape entities.
-const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
 const text = (x, y, str, o = {}) => {
   const { family = DISPLAY, weight = 300, style = "normal", size = 48, tracking = 0, fill = C.ink, anchor = "start" } = o;
   const a = [`x="${x}"`, `y="${y}"`, `font-family="${family}"`, `font-size="${size}"`, `fill="${fill}"`, `text-anchor="${anchor}"`];
@@ -174,13 +175,15 @@ const shot = (fmt, name_, w, h, title, time) =>
 const chapterShots = (fmt, w, h) => CHAPTERS.slice(1).map(([n, t]) => shot(fmt, `capitulo-${n}-${t.toLowerCase()}`, w, h, `Capítulo ${n} · ${t[0]}${t.slice(1).toLowerCase()}`, "3 s")).join("");
 const names = (fmt, w, h) => shot(fmt, "nombres-ejemplo", w, h, "Nombres (tarjeta + ejemplo)", "4 s");
 
+// The artboard's CSS variables come from the same palette map as the SVG pieces.
+const paletteVars = Object.entries(C).map(([k, v]) => `--${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}:${v}`).join(";");
 const html = `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <title>04 · Piezas finales — Marcas de registro</title>
 <style>
-:root{--paper:#F4EFE7;--paper-alt:#EBE3D7;--ink:#2B211C;--ink-soft:#6A5D54;--accent:#8A4B3E;--line:#D8CEC1;--display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;--body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+:root{${paletteVars};--display:'Cormorant Garamond',Georgia,Cambria,'Times New Roman',serif;--body:'Jost','Futura','Avenir Next','Century Gothic','Trebuchet MS',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.5}
 .board{width:1440px;padding:48px 56px 56px}
