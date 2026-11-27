@@ -143,6 +143,10 @@ const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TE
     @supports (animation-timeline: scroll(root block)) {
       .hero-parallax {
         animation: hero-parallax linear both;
+      }
+
+      /* Keep the timeline out of the shorthand in the minified build. */
+      img.hero-parallax {
         animation-timeline: scroll(root block);
         animation-range: 0px 540px;
       }
