@@ -2,8 +2,8 @@
 proyectos/*/01-footage/*
 proyectos/*/02-audio/*
 proyectos/*/04-exports/*
-# The empty skeleton stays tracked.
-!proyectos/_plantilla/**
+# The empty skeleton stays tracked, without re-admitting media saved inside it.
+!proyectos/_plantilla/*/.gitkeep
 # DaVinci Resolve caches, optimized media and autosaves
 **/Cache/
 **/Optimized Media/
@@ -14,5 +14,6 @@ proyectos/*/04-exports/*
 .DS_Store
 Thumbs.db
 
-# Generated look LUTs (regenerate: python3 video/_marca/lut/build_luts.py). The generator is versioned.
+# Generated look LUTs. The generator is versioned; regenerate with
+#   python3 video/_marca/lut/build_luts.py   (needs numpy and Pillow)
 _marca/lut/*.cube

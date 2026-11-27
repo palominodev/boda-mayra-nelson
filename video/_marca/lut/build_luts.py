@@ -9,6 +9,8 @@ Writes, next to this file:
     papel-rosewood-marcado.cube   the same look, twice as strong, for the party
 and the review artboard design/marca-video/05-look-y-monograma.html (it embeds the
 monogram renders from video/_marca/logotipo/, so run piezas/build.mjs first).
+
+Needs numpy and Pillow (the previews interpolate the LUT over the project photos).
 """
 import base64
 import io
@@ -90,7 +92,7 @@ def apply_lut(img, lut):
     """Trilinear interpolation of a 33^3 LUT over an HxWx3 float image in 0..1."""
     x = img * (N - 1)
     i0 = np.clip(np.floor(x).astype(int), 0, N - 2)
-    f = x - np.floor(x)
+    f = x - i0  # weight relative to the clipped node, so an input of exactly 1.0 lands on node N-1
     i1 = i0 + 1
     r0, g0, b0 = i0[..., 0], i0[..., 1], i0[..., 2]
     r1, g1, b1 = i1[..., 0], i1[..., 1], i1[..., 2]

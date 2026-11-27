@@ -20,7 +20,7 @@ Para trabajar cómodo con 1080p en esta GPU, generá proxies de los clips (Proje
 
 Copiar la carpeta `video/_marca/` completa: `piezas/` (PNG y SVG), `lut/` (los dos `.cube`), `logotipo/`, `assets/fonts/` (TTF con sus licencias) y esta guía. Instalar las fuentes en esa máquina antes de abrir el editor.
 
-Los `.cube` y los tableros 04 y 05 del lienzo son datos generados y no van en git (están en disco y se regeneran con `python3 video/_marca/lut/build_luts.py` y `node video/_marca/piezas/build.mjs`).
+Los `.cube` y los tableros 04 y 05 del lienzo son datos generados y no van en git: están en disco y se regeneran con `python3 video/_marca/lut/build_luts.py` (necesita numpy y Pillow) y `node video/_marca/piezas/build.mjs` (necesita `rsvg-convert`).
 
 ## DaVinci Resolve (en una máquina con GPU AMD/NVIDIA de 2 GB o más y su driver)
 
@@ -53,7 +53,7 @@ En vertical, mantener el texto fuera de la zona de UI: 12 % arriba, 20 % abajo, 
 
 ## Kdenlive (esta máquina)
 
-- Las fuentes de la marca ya están instaladas a nivel usuario en `~/.local/share/fonts/boda-nelson-mayra/`.
+- Las fuentes de la marca ya están instaladas a nivel usuario en esta máquina, en `~/.local/share/fonts/boda-nelson-mayra/` (en otra máquina, copiar las TTF de `assets/fonts/` ahí y correr `fc-cache -f`).
 - LUT: efecto "LUT (3D)" sobre el clip o la pista; elegir `video/_marca/lut/papel-rosewood-suave.cube`.
 - Piezas: arrastrar los PNG a una pista de vídeo encima del metraje.
 - Títulos: "Añadir título" con Cormorant Garamond Italic, o usar el SVG del monograma como clip de imagen.

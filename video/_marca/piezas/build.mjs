@@ -9,7 +9,7 @@
 // and the review artboard design/marca-video/04-piezas-finales.html with the real renders.
 //
 // Text in vertical pieces stays inside the platform safe area (top 12 %, bottom 20 %, right 12 %).
-import { mkdirSync, writeFileSync, readFileSync, mkdtempSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -20,6 +20,7 @@ const repo = resolve(here, "../../..");
 const fontsDir = join(repo, "video/_marca/assets/fonts");
 // Scratch space for the run-time fontconfig, its cache and the artboard previews.
 const scratch = mkdtempSync(join(tmpdir(), "marca-video-"));
+process.on("exit", () => rmSync(scratch, { recursive: true, force: true }));
 // Written at run time (never versioned): the brand-font directory must be this checkout's,
 // so the pieces render with the real fonts from any clone path.
 const fontsConf = join(scratch, "fonts.conf");
@@ -39,11 +40,14 @@ const C = {
 const DISPLAY = "Cormorant Garamond";
 const BODY = "Jost";
 const MONO = "ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace";
-const COUPLE = "NELSON &amp; MAYRA";
+const COUPLE = "NELSON & MAYRA";
 const FILM = "PELÍCULA DEL CASAMIENTO";
 const DATE = "21 · 11 · 2026";
 const HASHTAG = "#NelsonYMayra2026";
 const CHAPTERS = [["I", "CEREMONIA"], ["II", "CÓCTEL"], ["III", "FIESTA"]];
+
+// Plain text in, XML-escaped out: callers never pre-escape entities.
+const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const text = (x, y, str, o = {}) => {
   const { family = DISPLAY, weight = 300, style = "normal", size = 48, tracking = 0, fill = C.ink, anchor = "start" } = o;
@@ -51,7 +55,7 @@ const text = (x, y, str, o = {}) => {
   if (weight !== 400) a.push(`font-weight="${weight}"`);
   if (style !== "normal") a.push(`font-style="${style}"`);
   if (tracking) a.push(`letter-spacing="${tracking}"`);
-  return `<text ${a.join(" ")}>${str}</text>`;
+  return `<text ${a.join(" ")}>${xml(str)}</text>`;
 };
 
 // Corner registration marks around a rectangle (the invitation's .frame-marks).
@@ -113,14 +117,18 @@ const pieces = {
   }),
 };
 
-const render = (svgPath, pngPath, width) =>
-  execFileSync("rsvg-convert", ["-w", String(width), "--format=png", "-o", pngPath, svgPath], { env: { ...process.env, FONTCONFIG_FILE: fontsConf }, stdio: ["ignore", "pipe", "pipe"] });
+const env = { ...process.env, FONTCONFIG_FILE: fontsConf };
 
-// Fail loudly when the brand fonts do not resolve: fontconfig skips a missing directory silently
-// and rsvg-convert would happily render substitute fonts with exit code 0.
-const resolved = execFileSync("fc-match", ["-f", "%{file}", "Cormorant Garamond:weight=light"], { env: { ...process.env, FONTCONFIG_FILE: fontsConf } }).toString().trim();
-if (!resolved.startsWith(fontsDir + "/")) {
-  throw new Error(`Brand fonts not found in ${fontsDir}: fc-match resolved ${resolved || "nothing"}. Restore the TTFs before building.`);
+const render = (svgPath, pngPath, width) =>
+  execFileSync("rsvg-convert", ["-w", String(width), "--format=png", "-o", pngPath, svgPath], { env, stdio: ["ignore", "pipe", "pipe"] });
+
+// Fail loudly when any brand face does not resolve: fontconfig skips a missing file silently
+// and rsvg-convert would happily render that run in a substitute font with exit code 0.
+for (const face of ["Cormorant Garamond:weight=light", "Cormorant Garamond", "Cormorant Garamond:italic", "Jost", "Jost:weight=medium"]) {
+  const resolved = execFileSync("fc-match", ["-f", "%{file}", face], { env }).toString().trim();
+  if (!resolved.startsWith(fontsDir + "/")) {
+    throw new Error(`Brand font "${face}" not found in ${fontsDir}: fc-match resolved ${resolved || "nothing"}. Restore the TTFs before building.`);
+  }
 }
 
 const dataUri = (p) => `data:image/png;base64,${readFileSync(p).toString("base64")}`;
@@ -147,10 +155,10 @@ mkdirSync(logoDir, { recursive: true });
 const hairlines = (W, H, lineW) => [
   `<rect x="0" y="${H / 2 - 1}" width="${lineW}" height="2" fill="${C.accent}" fill-opacity="0.6"/>`,
   `<rect x="${W - lineW}" y="${H / 2 - 1}" width="${lineW}" height="2" fill="${C.accent}" fill-opacity="0.6"/>`,
-  text(W / 2, H / 2 + 68, "N &amp; M", { style: "italic", weight: 400, size: 200, tracking: 20, fill: C.accent, anchor: "middle" }),
+  text(W / 2, H / 2 + 68, "N & M", { style: "italic", weight: 400, size: 200, tracking: 20, fill: C.accent, anchor: "middle" }),
 ];
 for (const [name_, W, H, body] of [
-  ["monograma", 1200, 320, [text(600, 228, "N &amp; M", { style: "italic", weight: 400, size: 200, tracking: 20, fill: C.accent, anchor: "middle" })]],
+  ["monograma", 1200, 320, [text(600, 228, "N & M", { style: "italic", weight: 400, size: 200, tracking: 20, fill: C.accent, anchor: "middle" })]],
   ["monograma-con-lineas", 1920, 320, hairlines(1920, 320, 500)],
 ]) {
   const svgPath = join(logoDir, `${name_}.svg`);
