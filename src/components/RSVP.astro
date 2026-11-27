@@ -3,70 +3,76 @@ import { weddingConfig } from '../config/wedding.config';
 const { event } = weddingConfig;
 ---
 
-<section class="py-12 px-6 border-b border-[#E8E3DC]/60 relative bg-[#FDFBF7]" id="rsvp">
+<section class="py-12 px-6 border-b border-[#E1D6C2]/60 relative bg-[#FAF7F0]" id="rsvp">
   <div class="text-center mb-8">
-    <span class="text-[11px] uppercase tracking-[0.25em] text-[#C5A880] font-sans font-bold block mb-2">
+    <span class="text-[11px] uppercase tracking-[0.25em] text-[#3F5F8F] font-sans font-bold block mb-2">
       Confirmación de Asistencia
     </span>
-    <h2 class="font-serif text-3xl sm:text-4xl text-[#1C1917] font-normal tracking-tight">
+    <h2 class="font-serif text-3xl sm:text-4xl text-[#172649] font-normal tracking-tight">
       ¿Nos Acompañás?
     </h2>
-    <p class="text-xs text-[#6B6560] font-sans mt-2 max-w-xs mx-auto">
-      Por favor confirmá tu asistencia antes del 1 de Noviembre de 2026.
+    <p class="text-xs text-[#4E6080] font-sans mt-2 max-w-xs mx-auto">
+      Por favor confirmá tu asistencia antes del <span id="rsvp-deadline-display">1 de noviembre de 2026</span>.
     </p>
   </div>
 
   <!-- Micro-Stepper Card Container -->
-  <div class="bg-white border border-[#E8E3DC] rounded-3xl p-6 shadow-lg max-w-xs mx-auto relative overflow-hidden" id="rsvp-card">
+  <div class="bg-white border border-[#E1D6C2] rounded-3xl p-6 shadow-lg max-w-xs mx-auto relative overflow-hidden" id="rsvp-card">
     
     <!-- Progress Indicator Bar -->
-    <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#E8E3DC]/60" id="rsvp-progress-header">
+    <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#E1D6C2]/60" id="rsvp-progress-header">
       <div class="flex items-center gap-2">
-        <span class="w-6 h-6 rounded-full bg-[#1C1917] text-white text-xs font-sans font-bold flex items-center justify-center" id="step-number-badge">1</span>
-        <span class="text-xs font-sans font-semibold text-[#1C1917]" id="step-title-text">Tu Asistencia</span>
+        <span class="w-6 h-6 rounded-full bg-[#172649] text-white text-xs font-sans font-bold flex items-center justify-center" id="step-number-badge">1</span>
+        <span class="text-xs font-sans font-semibold text-[#172649]" id="step-title-text">Tu Asistencia</span>
       </div>
-      <span class="text-[11px] font-sans text-[#6B6560]" id="step-counter-text">Paso 1 de 3</span>
+      <span class="text-[11px] font-sans text-[#4E6080]" id="step-counter-text">Paso 1 de 3</span>
     </div>
 
     <!-- STEP 1: Identification & Attendance Decision -->
     <div id="step-1" class="space-y-5">
       <div>
-        <label for="guest-name" class="block text-xs font-sans font-semibold text-[#1C1917] mb-1.5 text-left">
+        <label for="guest-name" class="block text-xs font-sans font-semibold text-[#172649] mb-1.5 text-left">
           Nombre y Apellido <span class="text-rose-500">*</span>
         </label>
         <input
           type="text"
           id="guest-name"
           placeholder="Ej: Carolina Martínez"
-          class="w-full h-12 px-4 rounded-xl border border-[#E8E3DC] bg-[#FDFBF7] text-[#1C1917] text-sm font-sans focus:outline-hidden focus:border-[#C5A880] focus:ring-2 focus:ring-[#C5A880]/20 transition-all placeholder:text-[#6B6560]/60"
+          class="w-full h-12 px-4 rounded-xl border border-[#E1D6C2] bg-[#FAF7F0] text-[#172649] text-sm font-sans focus:outline-hidden focus:border-[#3F5F8F] focus:ring-2 focus:ring-[#3F5F8F]/20 transition-all placeholder:text-[#4E6080]/60"
           required
         />
         <p id="name-error" class="hidden text-[11px] text-rose-500 text-left mt-1">Por favor ingresá tu nombre y apellido.</p>
+        <p id="invitation-load-state" class="hidden text-[11px] text-[#4E6080] text-left mt-2"></p>
+      </div>
+
+      <div id="invitation-guest-list" class="hidden text-left rounded-2xl border border-[#E1D6C2] bg-[#FAF7F0] p-3 space-y-2">
+        <span class="block text-xs font-sans font-semibold text-[#172649]">Invitados incluidos en esta invitación</span>
+        <div id="invitation-guest-options" class="space-y-2"></div>
       </div>
 
       <div>
-        <label class="block text-xs font-sans font-semibold text-[#1C1917] mb-2 text-left">
+        <label class="block text-xs font-sans font-semibold text-[#172649] mb-2 text-left">
           ¿Asistirás a la boda? <span class="text-rose-500">*</span>
         </label>
         <div class="grid grid-cols-1 gap-2.5">
-          <label class="relative flex items-center p-3.5 rounded-xl border-2 border-[#E8E3DC] cursor-pointer transition-all hover:bg-[#F9F6F0] has-checked:border-[#C5A880] has-checked:bg-[#C5A880]/10">
+          <label class="relative flex items-center p-3.5 rounded-xl border-2 border-[#E1D6C2] cursor-pointer transition-all hover:bg-[#F2ECDF] has-checked:border-[#3F5F8F] has-checked:bg-[#3F5F8F]/10">
             <input type="radio" name="attendance" value="yes" checked class="sr-only" />
             <div class="flex items-center gap-3 text-left">
               <span class="text-xl">🎉</span>
               <div>
-                <span class="block text-xs font-sans font-bold text-[#1C1917]">¡Sí, con mucho gusto!</span>
-                <span class="block text-[11px] text-[#6B6560]">Ahí estaré para celebrar juntos.</span>
+                <span class="block text-xs font-sans font-bold text-[#172649]">¡Sí, con mucho gusto!</span>
+                <span class="block text-[11px] text-[#4E6080]">Ahí estaré para celebrar juntos.</span>
               </div>
             </div>
           </label>
 
-          <label class="relative flex items-center p-3.5 rounded-xl border-2 border-[#E8E3DC] cursor-pointer transition-all hover:bg-[#F9F6F0] has-checked:border-[#1C1917] has-checked:bg-stone-100">
+          <label class="relative flex items-center p-3.5 rounded-xl border-2 border-[#E1D6C2] cursor-pointer transition-all hover:bg-[#F2ECDF] has-checked:border-[#172649] has-checked:bg-[#F2ECDF]">
             <input type="radio" name="attendance" value="no" class="sr-only" />
             <div class="flex items-center gap-3 text-left">
               <span class="text-xl">😢</span>
               <div>
-                <span class="block text-xs font-sans font-bold text-[#1C1917]">Lamentablemente no podré</span>
-                <span class="block text-[11px] text-[#6B6560]">Los acompañaré con el corazón.</span>
+                <span class="block text-xs font-sans font-bold text-[#172649]">Lamentablemente no podré</span>
+                <span class="block text-[11px] text-[#4E6080]">Los acompañaré con el corazón.</span>
               </div>
             </div>
           </label>
@@ -76,7 +82,7 @@ const { event } = weddingConfig;
       <button
         type="button"
         id="btn-step1-next"
-        class="w-full h-12 rounded-xl bg-[#1C1917] hover:bg-[#332F2C] text-white text-xs font-sans font-semibold tracking-wider uppercase transition-transform active:scale-[0.98] shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
+        class="w-full h-12 rounded-xl bg-[#172649] hover:bg-[#24365E] text-white text-xs font-sans font-semibold tracking-wider uppercase transition-transform active:scale-[0.98] shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
       >
         <span>Continuar</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,22 +95,22 @@ const { event } = weddingConfig;
     <div id="step-2" class="hidden space-y-5">
       <!-- Passes Counter -->
       <div class="text-left">
-        <label class="block text-xs font-sans font-semibold text-[#1C1917] mb-2">
+        <label class="block text-xs font-sans font-semibold text-[#172649] mb-2">
           Cantidad de pases confirmados
         </label>
-        <div class="flex items-center justify-between bg-[#FDFBF7] border border-[#E8E3DC] rounded-xl p-2 max-w-[180px]">
+        <div class="flex items-center justify-between bg-[#FAF7F0] border border-[#E1D6C2] rounded-xl p-2 max-w-[180px]">
           <button
             type="button"
             id="btn-pass-minus"
-            class="w-9 h-9 rounded-lg bg-white border border-[#E8E3DC] flex items-center justify-center font-bold text-base text-[#1C1917] hover:bg-[#EFE8DE] active:scale-95 cursor-pointer"
+            class="w-9 h-9 rounded-lg bg-white border border-[#E1D6C2] flex items-center justify-center font-bold text-base text-[#172649] hover:bg-[#F2ECDF] active:scale-95 cursor-pointer"
           >
             -
           </button>
-          <span id="pass-count-display" class="font-serif text-xl font-bold text-[#1C1917]">1</span>
+          <span id="pass-count-display" class="font-serif text-xl font-bold text-[#172649]">1</span>
           <button
             type="button"
             id="btn-pass-plus"
-            class="w-9 h-9 rounded-lg bg-white border border-[#E8E3DC] flex items-center justify-center font-bold text-base text-[#1C1917] hover:bg-[#EFE8DE] active:scale-95 cursor-pointer"
+            class="w-9 h-9 rounded-lg bg-white border border-[#E1D6C2] flex items-center justify-center font-bold text-base text-[#172649] hover:bg-[#F2ECDF] active:scale-95 cursor-pointer"
           >
             +
           </button>
@@ -113,36 +119,36 @@ const { event } = weddingConfig;
 
       <!-- Companion Name (conditional if passes > 1) -->
       <div id="companion-field" class="hidden text-left">
-        <label for="companion-name" class="block text-xs font-sans font-semibold text-[#1C1917] mb-1.5">
+        <label for="companion-name" class="block text-xs font-sans font-semibold text-[#172649] mb-1.5">
           Nombre de acompañante(s)
         </label>
         <input
           type="text"
           id="companion-name"
           placeholder="Ej: Lucas González"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#E8E3DC] bg-[#FDFBF7] text-[#1C1917] text-xs font-sans focus:outline-hidden focus:border-[#C5A880]"
+          class="w-full h-11 px-3.5 rounded-xl border border-[#E1D6C2] bg-[#FAF7F0] text-[#172649] text-xs font-sans focus:outline-hidden focus:border-[#3F5F8F]"
         />
       </div>
 
       <!-- Dietary Restriction Chips -->
       <div class="text-left">
-        <label class="block text-xs font-sans font-semibold text-[#1C1917] mb-2">
+        <label class="block text-xs font-sans font-semibold text-[#172649] mb-2">
           Restricciones alimentarias o menú
         </label>
         <div class="flex flex-wrap gap-2" id="diet-chips-container">
-          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E8E3DC] bg-[#FDFBF7] text-[#44403C] transition-all hover:bg-stone-200 active:scale-95 cursor-pointer selected" data-value="Estándar">
+          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E1D6C2] bg-[#FAF7F0] text-[#3A4A6B] transition-all hover:bg-[#F2ECDF] active:scale-95 cursor-pointer selected" data-value="Estándar">
             🍽️ Estándar
           </button>
-          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E8E3DC] bg-[#FDFBF7] text-[#44403C] transition-all hover:bg-stone-200 active:scale-95 cursor-pointer" data-value="Celíaco (Sin TACC)">
+          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E1D6C2] bg-[#FAF7F0] text-[#3A4A6B] transition-all hover:bg-[#F2ECDF] active:scale-95 cursor-pointer" data-value="Celíaco (Sin TACC)">
             🌾 Sin TACC
           </button>
-          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E8E3DC] bg-[#FDFBF7] text-[#44403C] transition-all hover:bg-stone-200 active:scale-95 cursor-pointer" data-value="Vegetariano">
+          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E1D6C2] bg-[#FAF7F0] text-[#3A4A6B] transition-all hover:bg-[#F2ECDF] active:scale-95 cursor-pointer" data-value="Vegetariano">
             🥗 Vegetariano
           </button>
-          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E8E3DC] bg-[#FDFBF7] text-[#44403C] transition-all hover:bg-stone-200 active:scale-95 cursor-pointer" data-value="Vegano">
+          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E1D6C2] bg-[#FAF7F0] text-[#3A4A6B] transition-all hover:bg-[#F2ECDF] active:scale-95 cursor-pointer" data-value="Vegano">
             🌱 Vegano
           </button>
-          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E8E3DC] bg-[#FDFBF7] text-[#44403C] transition-all hover:bg-stone-200 active:scale-95 cursor-pointer" data-value="Menú Infantil">
+          <button type="button" class="diet-chip px-3 py-1.5 rounded-full text-xs font-sans border border-[#E1D6C2] bg-[#FAF7F0] text-[#3A4A6B] transition-all hover:bg-[#F2ECDF] active:scale-95 cursor-pointer" data-value="Menú Infantil">
             👶 Menú Infantil
           </button>
         </div>
@@ -152,14 +158,14 @@ const { event } = weddingConfig;
         <button
           type="button"
           id="btn-step2-prev"
-          class="w-1/3 h-12 rounded-xl border border-[#E8E3DC] bg-white text-[#1C1917] text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#F9F6F0] cursor-pointer"
+          class="w-1/3 h-12 rounded-xl border border-[#E1D6C2] bg-white text-[#172649] text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#F2ECDF] cursor-pointer"
         >
           Volver
         </button>
         <button
           type="button"
           id="btn-step2-next"
-          class="w-2/3 h-12 rounded-xl bg-[#1C1917] hover:bg-[#332F2C] text-white text-xs font-sans font-semibold tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer"
+          class="w-2/3 h-12 rounded-xl bg-[#172649] hover:bg-[#24365E] text-white text-xs font-sans font-semibold tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Siguiente</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -172,27 +178,27 @@ const { event } = weddingConfig;
     <!-- STEP 3: Song Suggestion & Optional Message -->
     <div id="step-3" class="hidden space-y-5 text-left">
       <div>
-        <label for="dj-song" class="block text-xs font-sans font-semibold text-[#1C1917] mb-1.5">
+        <label for="dj-song" class="block text-xs font-sans font-semibold text-[#172649] mb-1.5">
           ¿Qué canción no puede faltar en la fiesta? 🎵
         </label>
         <input
           type="text"
           id="dj-song"
           placeholder="Ej: Vivir Mi Vida - Marc Anthony"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#E8E3DC] bg-[#FDFBF7] text-[#1C1917] text-xs font-sans focus:outline-hidden focus:border-[#C5A880]"
+          class="w-full h-11 px-3.5 rounded-xl border border-[#E1D6C2] bg-[#FAF7F0] text-[#172649] text-xs font-sans focus:outline-hidden focus:border-[#3F5F8F]"
         />
-        <span class="text-[10px] text-[#6B6560] block mt-1">El DJ se encargará de ponerla a sonar.</span>
+        <span class="text-[10px] text-[#4E6080] block mt-1">El DJ se encargará de ponerla a sonar.</span>
       </div>
 
       <div>
-        <label for="wishes-note" class="block text-xs font-sans font-semibold text-[#1C1917] mb-1.5">
-          Dedicatoria para los novios 💌 <span class="text-[10px] text-[#6B6560] font-normal">(Opcional)</span>
+        <label for="wishes-note" class="block text-xs font-sans font-semibold text-[#172649] mb-1.5">
+          Dedicatoria para los novios 💌 <span class="text-[10px] text-[#4E6080] font-normal">(Opcional)</span>
         </label>
         <textarea
           id="wishes-note"
           rows="3"
           placeholder="Dejá un mensaje lindo para Nelson y Mayra..."
-          class="w-full p-3 rounded-xl border border-[#E8E3DC] bg-[#FDFBF7] text-[#1C1917] text-xs font-sans focus:outline-hidden focus:border-[#C5A880] resize-none"
+          class="w-full p-3 rounded-xl border border-[#E1D6C2] bg-[#FAF7F0] text-[#172649] text-xs font-sans focus:outline-hidden focus:border-[#3F5F8F] resize-none"
         ></textarea>
       </div>
 
@@ -200,14 +206,14 @@ const { event } = weddingConfig;
         <button
           type="button"
           id="btn-step3-prev"
-          class="w-1/3 h-12 rounded-xl border border-[#E8E3DC] bg-white text-[#1C1917] text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#F9F6F0] cursor-pointer"
+          class="w-1/3 h-12 rounded-xl border border-[#E1D6C2] bg-white text-[#172649] text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#F2ECDF] cursor-pointer"
         >
           Volver
         </button>
         <button
           type="button"
           id="btn-submit-rsvp"
-          class="w-2/3 h-12 rounded-xl bg-[#C5A880] hover:bg-[#9A7B4F] text-white text-xs font-sans font-bold tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
+          class="w-2/3 h-12 rounded-xl bg-[#3F5F8F] hover:bg-[#2C4672] text-white text-xs font-sans font-bold tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
         >
           <span>Confirmar</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -219,23 +225,23 @@ const { event } = weddingConfig;
 
     <!-- STEP DECLINED: For guests who cannot attend -->
     <div id="step-declined" class="hidden space-y-4 text-center py-4">
-      <div class="w-12 h-12 rounded-full bg-stone-100 flex items-center justify-center mx-auto text-2xl">
+      <div class="w-12 h-12 rounded-full bg-[#F2ECDF] flex items-center justify-center mx-auto text-2xl">
         💌
       </div>
-      <h3 class="font-serif text-2xl text-[#1C1917]">¡Gracias por avisarnos!</h3>
-      <p class="text-xs text-[#6B6560] font-sans leading-relaxed max-w-xs mx-auto">
+      <h3 class="font-serif text-2xl text-[#172649]">¡Gracias por avisarnos!</h3>
+      <p class="text-xs text-[#4E6080] font-sans leading-relaxed max-w-xs mx-auto">
         Lamentamos mucho que no puedas acompañarnos, pero sabemos que estarás con nosotros en espíritu y cariño.
       </p>
 
       <div class="text-left pt-2">
-        <label for="declined-wishes" class="block text-xs font-sans font-semibold text-[#1C1917] mb-1.5">
+        <label for="declined-wishes" class="block text-xs font-sans font-semibold text-[#172649] mb-1.5">
           Si deseás, dejá unas palabras para Nelson y Mayra:
         </label>
         <textarea
           id="declined-wishes"
           rows="3"
           placeholder="Escribí tu mensaje aquí..."
-          class="w-full p-3 rounded-xl border border-[#E8E3DC] bg-[#FDFBF7] text-[#1C1917] text-xs font-sans focus:outline-hidden focus:border-[#C5A880] resize-none"
+          class="w-full p-3 rounded-xl border border-[#E1D6C2] bg-[#FAF7F0] text-[#172649] text-xs font-sans focus:outline-hidden focus:border-[#3F5F8F] resize-none"
         ></textarea>
       </div>
 
@@ -243,14 +249,14 @@ const { event } = weddingConfig;
         <button
           type="button"
           id="btn-declined-prev"
-          class="w-1/3 h-11 rounded-xl border border-[#E8E3DC] bg-white text-[#1C1917] text-xs font-sans font-semibold uppercase hover:bg-[#F9F6F0] cursor-pointer"
+          class="w-1/3 h-11 rounded-xl border border-[#E1D6C2] bg-white text-[#172649] text-xs font-sans font-semibold uppercase hover:bg-[#F2ECDF] cursor-pointer"
         >
           Volver
         </button>
         <button
           type="button"
           id="btn-declined-submit"
-          class="w-2/3 h-11 rounded-xl bg-[#1C1917] text-white text-xs font-sans font-semibold tracking-wider uppercase shadow-md cursor-pointer"
+          class="w-2/3 h-11 rounded-xl bg-[#172649] text-white text-xs font-sans font-semibold tracking-wider uppercase shadow-md cursor-pointer"
         >
           Enviar Respuesta
         </button>
@@ -265,43 +271,43 @@ const { event } = weddingConfig;
       </div>
 
       <div>
-        <span class="text-[10px] uppercase font-sans tracking-widest text-[#C5A880] font-bold block mb-1">
+        <span class="text-[10px] uppercase font-sans tracking-widest text-[#3F5F8F] font-bold block mb-1">
           ¡Confirmación Exitosa!
         </span>
-        <h3 class="font-serif text-3xl text-[#1C1917] leading-tight" id="success-headline">
+        <h3 class="font-serif text-3xl text-[#172649] leading-tight" id="success-headline">
           ¡Nos vemos en la boda!
         </h3>
       </div>
 
       <!-- Ticket Card -->
-      <div class="bg-[#F9F6F0] border-2 border-dashed border-[#C5A880]/60 rounded-2xl p-4 text-left space-y-2 relative shadow-xs">
-        <div class="flex justify-between items-center pb-2 border-b border-[#E8E3DC]">
-          <span class="font-serif text-sm font-bold text-[#1C1917]">Pase de Asistencia</span>
-          <span class="text-[10px] font-mono uppercase bg-[#C5A880]/20 text-[#9A7B4F] px-2 py-0.5 rounded-full font-bold">VÁLIDO</span>
+      <div class="bg-[#F2ECDF] border-2 border-dashed border-[#3F5F8F]/60 rounded-2xl p-4 text-left space-y-2 relative shadow-xs">
+        <div class="flex justify-between items-center pb-2 border-b border-[#E1D6C2]">
+          <span class="font-serif text-sm font-bold text-[#172649]">Pase de Asistencia</span>
+          <span class="text-[10px] font-mono uppercase bg-[#3F5F8F]/20 text-[#2C4672] px-2 py-0.5 rounded-full font-bold">VÁLIDO</span>
         </div>
 
         <div>
-          <span class="text-[10px] text-[#6B6560] block">Titular</span>
-          <span class="text-xs font-sans font-bold text-[#1C1917]" id="ticket-guest-name">--</span>
+          <span class="text-[10px] text-[#4E6080] block">Titular</span>
+          <span class="text-xs font-sans font-bold text-[#172649]" id="ticket-guest-name">--</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
           <div>
-            <span class="text-[10px] text-[#6B6560] block">Pases</span>
-            <span class="text-xs font-sans font-bold text-[#1C1917]" id="ticket-passes">1 persona</span>
+            <span class="text-[10px] text-[#4E6080] block">Pases</span>
+            <span class="text-xs font-sans font-bold text-[#172649]" id="ticket-passes">1 persona</span>
           </div>
           <div>
-            <span class="text-[10px] text-[#6B6560] block">Menú</span>
-            <span class="text-xs font-sans font-bold text-[#1C1917]" id="ticket-diet">Estándar</span>
+            <span class="text-[10px] text-[#4E6080] block">Menú</span>
+            <span class="text-xs font-sans font-bold text-[#172649]" id="ticket-diet">Estándar</span>
           </div>
         </div>
 
-        <div class="pt-2 border-t border-[#E8E3DC] text-[11px] text-[#6B6560]">
+        <div class="pt-2 border-t border-[#E1D6C2] text-[11px] text-[#4E6080]">
           📅 {event.displayDate}
         </div>
       </div>
 
-      <p class="text-xs font-sans text-[#6B6560] leading-relaxed">
+      <p class="text-xs font-sans text-[#4E6080] leading-relaxed">
         Guardamos tu respuesta. ¡Estamos muy felices de contar con vos para este gran día!
       </p>
 
@@ -310,7 +316,7 @@ const { event } = weddingConfig;
         <button
           type="button"
           id="btn-edit-rsvp"
-          class="text-xs font-sans text-[#C5A880] underline hover:text-[#9A7B4F] cursor-pointer"
+          class="text-xs font-sans text-[#3F5F8F] underline hover:text-[#2C4672] cursor-pointer"
         >
           ¿Necesitás modificar tu respuesta? Hacé clic acá
         </button>
@@ -323,11 +329,36 @@ const { event } = weddingConfig;
 <script>
   import confetti from 'canvas-confetti';
 
+  interface InvitationGuest {
+    id: string;
+    fullName: string;
+  }
+
+  interface InvitationData {
+    token: string;
+    rsvpDeadline: string;
+    groupName: string;
+    primaryContactName: string;
+    maxPasses: number;
+    guests: InvitationGuest[];
+    rsvp?: {
+      attending: boolean;
+      respondingGuestName: string;
+      confirmedGuestIds: string[];
+      dietaryNotes: string[];
+      song?: string;
+      wishes?: string;
+    };
+  }
+
   function initRSVP() {
     let currentStep = 1;
     let attendance = 'yes';
     let passes = 1;
     let selectedDiets = ['Estándar'];
+    let invitationToken = '';
+    let invitation: InvitationData | null = null;
+    let selectedGuestIds: string[] = [];
 
     const stepHeader = document.getElementById('rsvp-progress-header');
     const stepNumberBadge = document.getElementById('step-number-badge');
@@ -343,20 +374,113 @@ const { event } = weddingConfig;
     const guestNameInput = document.getElementById('guest-name') as HTMLInputElement;
     const nameError = document.getElementById('name-error');
     const companionField = document.getElementById('companion-field');
+    const companionInput = document.getElementById('companion-name') as HTMLInputElement;
     const passDisplay = document.getElementById('pass-count-display');
+    const loadState = document.getElementById('invitation-load-state');
+    const invitationGuestList = document.getElementById('invitation-guest-list');
+    const invitationGuestOptions = document.getElementById('invitation-guest-options');
 
-    // Load existing response if available
-    const savedRSVP = localStorage.getItem('nelson_mayra_rsvp');
-    if (savedRSVP) {
-      try {
-        const parsed = JSON.parse(savedRSVP);
-        showSuccessState(parsed);
-      } catch (e) {
-        console.error(e);
+    const params = new URLSearchParams(window.location.search);
+    invitationToken = params.get('invitation') || '';
+
+    if (invitationToken) {
+      loadInvitation(invitationToken);
+    } else {
+      const savedRSVP = localStorage.getItem('nelson_mayra_rsvp');
+      if (savedRSVP) {
+        try {
+          const parsed = JSON.parse(savedRSVP);
+          showSuccessState(parsed);
+        } catch (e) {
+          console.error(e);
+        }
       }
     }
 
-    // Step 1: Next button
+    async function loadInvitation(token: string) {
+      setLoadState('Cargando invitación personalizada...');
+
+      try {
+        const response = await fetch(`/api/invitations/${encodeURIComponent(token)}`);
+        if (!response.ok) {
+          throw new Error('Invitation not found');
+        }
+
+        const data = await response.json();
+        invitation = data.invitation;
+        selectedGuestIds = invitation?.rsvp?.confirmedGuestIds?.length
+          ? [...invitation.rsvp.confirmedGuestIds]
+          : invitation?.guests.map((guest) => guest.id) ?? [];
+        passes = Math.min(selectedGuestIds.length || 1, invitation?.maxPasses ?? 1);
+        selectedDiets = invitation?.rsvp?.dietaryNotes?.length ? [...invitation.rsvp.dietaryNotes] : ['Estándar'];
+
+        if (invitation) {
+          const deadlineDisplay = document.getElementById('rsvp-deadline-display');
+          if (deadlineDisplay) deadlineDisplay.textContent = new Date(invitation.rsvpDeadline).toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'long', year: 'numeric' });
+          guestNameInput.value = invitation.rsvp?.respondingGuestName || invitation.primaryContactName;
+          renderInvitationGuests(invitation);
+          syncDietChips();
+          updatePasses();
+          setLoadState(`Invitación para ${invitation.groupName}. Podés confirmar hasta ${invitation.maxPasses} pase${invitation.maxPasses > 1 ? 's' : ''}.`);
+
+          if (invitation.rsvp) {
+            showSuccessState({
+              name: invitation.rsvp.respondingGuestName,
+              attendance: invitation.rsvp.attending ? 'yes' : 'no',
+              passes: invitation.rsvp.confirmedGuestIds.length,
+              diets: invitation.rsvp.dietaryNotes,
+            });
+          }
+        }
+      } catch (error) {
+        console.error(error);
+        setLoadState('No pudimos encontrar esa invitación. Podés confirmar manualmente desde este formulario.');
+      }
+    }
+
+    function setLoadState(message: string) {
+      if (!loadState) return;
+      loadState.textContent = message;
+      loadState.classList.remove('hidden');
+    }
+
+    function renderInvitationGuests(data: InvitationData) {
+      if (!invitationGuestList || !invitationGuestOptions) return;
+      invitationGuestList.classList.remove('hidden');
+      invitationGuestOptions.innerHTML = '';
+
+      data.guests.forEach((guest) => {
+        const label = document.createElement('label');
+        label.className = 'flex items-center justify-between gap-3 rounded-xl bg-white border border-[#E1D6C2] px-3 py-2 text-xs font-sans';
+
+        const text = document.createElement('span');
+        text.textContent = guest.fullName;
+        text.className = 'font-semibold text-[#172649]';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = guest.id;
+        checkbox.checked = selectedGuestIds.includes(guest.id);
+        checkbox.className = 'h-4 w-4 accent-[#3F5F8F]';
+        checkbox.addEventListener('change', () => {
+          selectedGuestIds = Array.from(invitationGuestOptions.querySelectorAll('input[type="checkbox"]'))
+            .filter((input) => (input as HTMLInputElement).checked)
+            .map((input) => (input as HTMLInputElement).value)
+            .slice(0, data.maxPasses);
+
+          if (selectedGuestIds.length > data.maxPasses) {
+            checkbox.checked = false;
+          }
+
+          passes = Math.max(1, selectedGuestIds.length);
+          updatePasses();
+        });
+
+        label.append(text, checkbox);
+        invitationGuestOptions.append(label);
+      });
+    }
+
     const btnStep1Next = document.getElementById('btn-step1-next');
     btnStep1Next?.addEventListener('click', () => {
       const name = guestNameInput?.value.trim();
@@ -377,11 +501,11 @@ const { event } = weddingConfig;
       }
     });
 
-    // Pass counter buttons
     const btnPassMinus = document.getElementById('btn-pass-minus');
     const btnPassPlus = document.getElementById('btn-pass-plus');
 
     btnPassMinus?.addEventListener('click', () => {
+      if (invitation) return;
       if (passes > 1) {
         passes--;
         updatePasses();
@@ -389,16 +513,19 @@ const { event } = weddingConfig;
     });
 
     btnPassPlus?.addEventListener('click', () => {
-      if (passes < 6) {
+      const maxPasses = invitation?.maxPasses ?? 6;
+      if (invitation) return;
+      if (passes < maxPasses) {
         passes++;
         updatePasses();
       }
     });
 
     function updatePasses() {
-      if (passDisplay) passDisplay.textContent = String(passes);
+      const activePasses = invitation ? selectedGuestIds.length : passes;
+      if (passDisplay) passDisplay.textContent = String(Math.max(1, activePasses));
       if (companionField) {
-        if (passes > 1) {
+        if (!invitation && passes > 1) {
           companionField.classList.remove('hidden');
         } else {
           companionField.classList.add('hidden');
@@ -406,114 +533,150 @@ const { event } = weddingConfig;
       }
     }
 
-    // Diet chips selection
     const dietChips = document.querySelectorAll('.diet-chip');
     dietChips.forEach((chip) => {
       chip.addEventListener('click', () => {
         const val = chip.getAttribute('data-value') || '';
         if (val === 'Estándar') {
-          // If Estándar, clear others
-          dietChips.forEach((c) => {
-            c.classList.remove('bg-[#1C1917]', 'text-white', 'border-[#1C1917]');
-            c.classList.add('bg-[#FDFBF7]', 'text-[#44403C]', 'border-[#E8E3DC]');
-          });
-          chip.classList.add('bg-[#1C1917]', 'text-white', 'border-[#1C1917]');
-          chip.classList.remove('bg-[#FDFBF7]', 'text-[#44403C]', 'border-[#E8E3DC]');
           selectedDiets = ['Estándar'];
+        } else if (selectedDiets.includes(val)) {
+          selectedDiets = selectedDiets.filter((d) => d !== val);
         } else {
-          // Remove Estándar selection
-          const standardChip = document.querySelector('.diet-chip[data-value="Estándar"]');
-          standardChip?.classList.remove('bg-[#1C1917]', 'text-white', 'border-[#1C1917]');
-          standardChip?.classList.add('bg-[#FDFBF7]', 'text-[#44403C]', 'border-[#E8E3DC]');
           selectedDiets = selectedDiets.filter((d) => d !== 'Estándar');
-
-          // Toggle this chip
-          if (chip.classList.contains('bg-[#1C1917]')) {
-            chip.classList.remove('bg-[#1C1917]', 'text-white', 'border-[#1C1917]');
-            chip.classList.add('bg-[#FDFBF7]', 'text-[#44403C]', 'border-[#E8E3DC]');
-            selectedDiets = selectedDiets.filter((d) => d !== val);
-            if (selectedDiets.length === 0) {
-              standardChip?.classList.add('bg-[#1C1917]', 'text-white', 'border-[#1C1917]');
-              standardChip?.classList.remove('bg-[#FDFBF7]', 'text-[#44403C]', 'border-[#E8E3DC]');
-              selectedDiets = ['Estándar'];
-            }
-          } else {
-            chip.classList.add('bg-[#1C1917]', 'text-white', 'border-[#1C1917]');
-            chip.classList.remove('bg-[#FDFBF7]', 'text-[#44403C]', 'border-[#E8E3DC]');
-            selectedDiets.push(val);
-          }
+          selectedDiets.push(val);
         }
+
+        if (selectedDiets.length === 0) {
+          selectedDiets = ['Estándar'];
+        }
+
+        syncDietChips();
       });
     });
 
-    // Step 2 buttons
+    function syncDietChips() {
+      dietChips.forEach((chip) => {
+        const val = chip.getAttribute('data-value') || '';
+        const selected = selectedDiets.includes(val);
+        chip.classList.toggle('bg-[#172649]', selected);
+        chip.classList.toggle('text-white', selected);
+        chip.classList.toggle('border-[#172649]', selected);
+        chip.classList.toggle('bg-[#FAF7F0]', !selected);
+        chip.classList.toggle('text-[#3A4A6B]', !selected);
+        chip.classList.toggle('border-[#E1D6C2]', !selected);
+      });
+    }
+
     document.getElementById('btn-step2-prev')?.addEventListener('click', () => goToStep(1));
     document.getElementById('btn-step2-next')?.addEventListener('click', () => goToStep(3));
-
-    // Step 3 buttons
     document.getElementById('btn-step3-prev')?.addEventListener('click', () => goToStep(2));
 
-    // Submit attending
-    document.getElementById('btn-submit-rsvp')?.addEventListener('click', () => {
-      const companionInput = document.getElementById('companion-name') as HTMLInputElement;
+    document.getElementById('btn-submit-rsvp')?.addEventListener('click', async () => {
       const songInput = document.getElementById('dj-song') as HTMLInputElement;
       const wishesInput = document.getElementById('wishes-note') as HTMLTextAreaElement;
+      const confirmedGuestIds = invitation ? selectedGuestIds : [];
+
+      if (invitation && confirmedGuestIds.length === 0) {
+        setLoadState('Seleccioná al menos una persona para confirmar asistencia.');
+        goToStep(1);
+        return;
+      }
 
       const rsvpData = {
         name: guestNameInput?.value.trim(),
+        respondingGuestName: guestNameInput?.value.trim(),
         attendance: 'yes',
-        passes,
+        attending: true,
+        passes: invitation ? confirmedGuestIds.length : passes,
+        confirmedGuestIds,
+        companionNames: invitation ? [] : [companionInput?.value.trim()].filter(Boolean),
         companion: companionInput ? companionInput.value.trim() : '',
         diets: selectedDiets,
+        dietaryNotes: selectedDiets,
         song: songInput ? songInput.value.trim() : '',
         wishes: wishesInput ? wishesInput.value.trim() : '',
         confirmedAt: new Date().toISOString(),
       };
 
-      localStorage.setItem('nelson_mayra_rsvp', JSON.stringify(rsvpData));
-      showSuccessState(rsvpData);
+      const saved = await saveResponse(rsvpData);
+      showSuccessState(saved);
       triggerConfetti();
     });
 
-    // Declined buttons
     document.getElementById('btn-declined-prev')?.addEventListener('click', () => goToStep(1));
-    document.getElementById('btn-declined-submit')?.addEventListener('click', () => {
+    document.getElementById('btn-declined-submit')?.addEventListener('click', async () => {
       const wishesInput = document.getElementById('declined-wishes') as HTMLTextAreaElement;
       const rsvpData = {
         name: guestNameInput?.value.trim(),
+        respondingGuestName: guestNameInput?.value.trim(),
         attendance: 'no',
+        attending: false,
         passes: 0,
+        confirmedGuestIds: [],
+        companionNames: [],
         companion: '',
         diets: [],
+        dietaryNotes: [],
         song: '',
         wishes: wishesInput ? wishesInput.value.trim() : '',
         confirmedAt: new Date().toISOString(),
       };
 
-      localStorage.setItem('nelson_mayra_rsvp', JSON.stringify(rsvpData));
-      showSuccessState(rsvpData);
+      const saved = await saveResponse(rsvpData);
+      showSuccessState(saved);
     });
 
-    // Reopen editor
     document.getElementById('btn-edit-rsvp')?.addEventListener('click', () => {
       goToStep(1);
     });
+
+    async function saveResponse(rsvpData: any) {
+      if (!invitationToken) {
+        localStorage.setItem('nelson_mayra_rsvp', JSON.stringify(rsvpData));
+        return rsvpData;
+      }
+
+      const response = await fetch(`/api/rsvp/${encodeURIComponent(invitationToken)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(rsvpData),
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({ error: 'No pudimos guardar tu respuesta.' }));
+        setLoadState(error.error || 'No pudimos guardar tu respuesta.');
+        throw new Error(error.error || 'Unable to save RSVP');
+      }
+
+      const data = await response.json();
+      invitation = data.invitation;
+      return {
+        ...rsvpData,
+        name: invitation?.rsvp?.respondingGuestName || rsvpData.name,
+        attendance: invitation?.rsvp?.attending ? 'yes' : 'no',
+        passes: invitation?.rsvp?.confirmedGuestIds.length ?? rsvpData.passes,
+        diets: invitation?.rsvp?.dietaryNotes ?? rsvpData.diets,
+      };
+    }
 
     function goToStep(step: number | 'declined') {
       [step1, step2, step3, stepDeclined, stepSuccess].forEach((s) => s?.classList.add('hidden'));
       stepHeader?.classList.remove('hidden');
 
       if (step === 1) {
+        currentStep = 1;
         step1?.classList.remove('hidden');
         if (stepNumberBadge) stepNumberBadge.textContent = '1';
         if (stepTitleText) stepTitleText.textContent = 'Tu Asistencia';
         if (stepCounterText) stepCounterText.textContent = 'Paso 1 de 3';
       } else if (step === 2) {
+        currentStep = 2;
         step2?.classList.remove('hidden');
         if (stepNumberBadge) stepNumberBadge.textContent = '2';
         if (stepTitleText) stepTitleText.textContent = 'Pases & Menú';
         if (stepCounterText) stepCounterText.textContent = 'Paso 2 de 3';
       } else if (step === 3) {
+        currentStep = 3;
         step3?.classList.remove('hidden');
         if (stepNumberBadge) stepNumberBadge.textContent = '3';
         if (stepTitleText) stepTitleText.textContent = 'Música & Mensaje';
@@ -548,7 +711,6 @@ const { event } = weddingConfig;
     }
 
     function triggerConfetti() {
-      // Check prefers-reduced-motion
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
@@ -557,7 +719,7 @@ const { event } = weddingConfig;
         particleCount: 80,
         spread: 70,
         origin: { y: 0.65 },
-        colors: ['#C5A880', '#1C1917', '#E8E3DC', '#FDFBF7'],
+        colors: ['#3F5F8F', '#172649', '#E1D6C2', '#FAF7F0'],
       });
     }
   }

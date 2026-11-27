@@ -1,0 +1,141 @@
+---
+import '../../styles/global.css';
+import { getRSVPDeadline, isReminderEligible, listInvitations, summarizeInvitations } from '../../lib/invitations/store';
+
+export const prerender = false;
+
+const invitations = await listInvitations();
+const summary = summarizeInvitations(invitations);
+const rsvpDeadline = getRSVPDeadline();
+const reminderWindowStart = new Date(Date.parse(rsvpDeadline) - 7 * 24 * 60 * 60 * 1000).toISOString();
+const statusLabels = { pending: 'Pending', confirmed: 'Confirmed', declined: 'Declined' };
+const messageLabels = { not_prepared: 'Not prepared', prepared: 'Prepared', manual_link_opened: 'Manual link opened', marked_sent: 'Marked sent' };
+---
+
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Invitation Dashboard · Nelson & Mayra</title></head>
+  <body class="bg-[#FDFBF7] text-[#1C1917] font-sans">
+    <main class="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+      <section class="mx-auto max-w-5xl space-y-6">
+        <header class="flex flex-col gap-4 rounded-3xl border border-[#E8E3DC] bg-white p-5 shadow-sm sm:flex-row sm:items-start sm:justify-between">
+          <div><span class="text-[11px] uppercase tracking-[0.25em] text-[#C5A880] font-bold">Admin</span><h1 class="mt-2 font-serif text-3xl sm:text-4xl">Invitation Dashboard</h1><p class="mt-2 text-sm text-[#6B6560]">Manual WhatsApp links only. No messages are sent automatically.</p><p class="mt-2 text-sm text-amber-800">Legacy seed invitation links use predictable tokens; replace them before sharing publicly.</p></div>
+          <button id="logout" type="button" class="min-h-11 rounded-xl border border-[#E8E3DC] px-4 py-2 text-sm font-bold">Sign out</button>
+        </header>
+        <section class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Invitation totals">
+          <article class="rounded-2xl border border-[#E8E3DC] bg-white p-4 shadow-sm"><span class="text-[11px] uppercase tracking-wider text-[#6B6560]">Invitations</span><strong class="mt-1 block text-2xl">{summary.totalInvitations}</strong></article>
+          <article class="rounded-2xl border border-[#E8E3DC] bg-white p-4 shadow-sm"><span class="text-[11px] uppercase tracking-wider text-[#6B6560]">Confirmed</span><strong class="mt-1 block text-2xl text-emerald-700">{summary.confirmedGuests}</strong></article>
+          <article class="rounded-2xl border border-[#E8E3DC] bg-white p-4 shadow-sm"><span class="text-[11px] uppercase tracking-wider text-[#6B6560]">Pending</span><strong class="mt-1 block text-2xl text-amber-700">{summary.pendingGuests}</strong></article>
+          <article class="rounded-2xl border border-[#E8E3DC] bg-white p-4 shadow-sm"><span class="text-[11px] uppercase tracking-wider text-[#6B6560]">Declined</span><strong class="mt-1 block text-2xl text-stone-500">{summary.declinedGuests}</strong></article>
+        </section>
+        <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="font-serif text-2xl">Invitation groups</h2><button id="create-invitation" type="button" class="min-h-11 rounded-xl bg-[#1C1917] px-4 py-2 text-sm font-bold text-white">Create invitation</button></div>
+        <section class="space-y-4" aria-label="Invitation groups">
+          {invitations.map((invitation) => {
+            const confirmedCount = invitation.guests.filter((guest) => guest.rsvpStatus === 'confirmed').length;
+            const messageFor = (kind) => invitation.messages.find((item) => item.kind === kind) ?? { status: 'not_prepared' as const };
+            const initialMessage = messageFor('initial_invitation');
+            const reminder = messageFor('rsvp_reminder');
+            const guests = [...invitation.guests].sort((a, b) => {
+              const rank = { confirmed: 0, pending: 1, declined: 2 };
+              return rank[a.rsvpStatus] - rank[b.rsvpStatus] || a.fullName.localeCompare(b.fullName);
+            });
+            return <article class="rounded-3xl border border-[#E8E3DC] bg-white p-5 shadow-sm" data-invitation-card data-invitation-id={invitation.id} data-invitation={JSON.stringify(invitation)}>
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><span class="text-[11px] uppercase tracking-[0.2em] text-[#C5A880] font-bold">{invitation.status}</span><h3 class="mt-1 font-serif text-2xl">{invitation.groupName}</h3><p class="mt-1 text-sm text-[#6B6560]">Primary contact: {invitation.primaryContactName} · {invitation.phoneE164}</p><p class="text-xs text-[#6B6560]">Token: <code>{invitation.token}</code></p></div><div class="rounded-2xl bg-[#F9F6F0] px-4 py-3 sm:text-right"><span class="block text-[11px] uppercase tracking-wider text-[#6B6560]">RSVP</span><strong class="text-lg">{confirmedCount}/{invitation.maxPasses}</strong><span class="block text-xs text-[#6B6560]">confirmed passes</span></div></div>
+              <div class="mt-4 grid gap-2">{guests.map((guest) => <div class="flex items-center justify-between rounded-2xl border border-[#E8E3DC] bg-[#FDFBF7] px-3 py-2"><span class="text-sm font-semibold">{guest.fullName} <span class="font-normal text-[#6B6560]">({guest.type})</span></span><span class:list={['rounded-full px-2 py-1 text-[11px] font-bold uppercase tracking-wide', guest.rsvpStatus === 'confirmed' && 'bg-emerald-100 text-emerald-800', guest.rsvpStatus === 'pending' && 'bg-amber-100 text-amber-800', guest.rsvpStatus === 'declined' && 'bg-stone-200 text-stone-700']}>{statusLabels[guest.rsvpStatus]}</span></div>)}</div>
+              <div class="mt-4 flex flex-wrap gap-2"><button type="button" class="rounded-xl border border-[#E8E3DC] px-3 py-2 text-xs font-bold" data-edit> Edit group</button><button type="button" class="rounded-xl border border-red-200 px-3 py-2 text-xs font-bold text-red-800" data-delete>Delete invitation</button></div>
+              <section class="mt-4 rounded-2xl border border-[#E8E3DC] bg-[#F9F6F0] p-4"><div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div><span class="text-[11px] uppercase tracking-wider text-[#6B6560]">WhatsApp initial invitation</span><strong class="block text-sm" data-message-status>{messageLabels[initialMessage.status]}</strong></div><div class="flex flex-wrap gap-2"><button type="button" class="rounded-xl bg-[#1C1917] px-3 py-2 text-xs font-bold uppercase tracking-wider text-white" data-message-action="prepare" data-message-kind="initial_invitation">Prepare</button>{initialMessage.manualSendUrl && <a class="rounded-xl border border-[#C5A880] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#9A7B4F]" href={initialMessage.manualSendUrl} target="_blank" rel="noreferrer" data-manual-link data-message-kind="initial_invitation">Open manual link</a>}{initialMessage.status !== 'marked_sent' && <button type="button" class="rounded-xl border border-[#E8E3DC] bg-white px-3 py-2 text-xs font-bold uppercase tracking-wider" data-message-action="mark_sent" data-message-kind="initial_invitation">Mark sent</button>}</div></div>{initialMessage.messageText && <p class="mt-3 rounded-xl bg-white p-3 text-xs text-[#6B6560]">{initialMessage.messageText}</p>}</section>
+              <section class="mt-3 rounded-2xl border border-[#E8E3DC] bg-[#F9F6F0] p-4" aria-label="RSVP reminder">
+                <p class="mb-2 text-xs text-[#6B6560]">One manual reminder is available only from {reminderWindowStart} until {rsvpDeadline} for pending invitations.</p>
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div><span class="text-[11px] uppercase tracking-wider text-[#6B6560]">RSVP reminder</span><strong class="block text-sm" data-message-status>{reminder.status === 'marked_sent' ? 'Marked sent · one-time reminder used' : isReminderEligible(invitation) ? `Eligible · ${messageLabels[reminder.status]}` : 'Not eligible · outside window or RSVP received'}</strong></div>
+                {isReminderEligible(invitation) && <div class="flex flex-wrap gap-2"><button type="button" class="rounded-xl bg-[#1C1917] px-3 py-2 text-xs font-bold uppercase tracking-wider text-white" data-message-action="prepare" data-message-kind="rsvp_reminder">Prepare reminder</button>{reminder.manualSendUrl && <a class="rounded-xl border border-[#C5A880] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#9A7B4F]" href={reminder.manualSendUrl} target="_blank" rel="noreferrer" data-manual-link data-message-kind="rsvp_reminder">Open manual link</a>}{reminder.status !== 'marked_sent' && <button type="button" class="rounded-xl border border-[#E8E3DC] bg-white px-3 py-2 text-xs font-bold uppercase tracking-wider" data-message-action="mark_sent" data-message-kind="rsvp_reminder">Mark sent</button>}</div>}</div>
+                {reminder.messageText && <p class="mt-3 rounded-xl bg-white p-3 text-xs text-[#6B6560]">{reminder.messageText}</p>}
+              </section>
+            </article>;
+          })}
+        </section>
+      </section>
+    </main>
+    <dialog id="invitation-dialog" class="w-[calc(100%-2rem)] max-w-xl rounded-3xl p-0 backdrop:bg-black/40">
+      <form id="invitation-form" class="space-y-4 p-5 sm:p-7">
+        <div class="flex items-center justify-between"><h2 id="form-title" class="font-serif text-2xl">Create invitation</h2><button type="button" id="close-dialog" class="min-h-10 px-3" aria-label="Close">✕</button></div>
+        <input type="hidden" name="id" />
+        <label class="block text-sm font-semibold">Group name<input name="groupName" required maxlength="120" class="mt-1 min-h-11 w-full rounded-xl border border-[#E8E3DC] px-3" /></label>
+        <label class="block text-sm font-semibold">Primary contact<input name="primaryContactName" required maxlength="120" class="mt-1 min-h-11 w-full rounded-xl border border-[#E8E3DC] px-3" /></label>
+        <label class="block text-sm font-semibold">Phone (international, e.g. +5491123456789)<input name="phoneE164" type="tel" required pattern="\+[1-9][0-9]{7,14}" class="mt-1 min-h-11 w-full rounded-xl border border-[#E8E3DC] px-3" /></label>
+        <div class="grid grid-cols-2 gap-3"><label class="block text-sm font-semibold">Max passes<input name="maxPasses" type="number" min="1" max="20" required class="mt-1 min-h-11 w-full rounded-xl border border-[#E8E3DC] px-3" /></label><label class="block text-sm font-semibold">Token<input name="token" maxlength="100" pattern="[a-zA-Z0-9-]*" class="mt-1 min-h-11 w-full rounded-xl border border-[#E8E3DC] px-3" /></label></div>
+        <div><div class="flex items-center justify-between"><h3 class="text-sm font-bold">Guests</h3><button id="add-guest" type="button" class="min-h-10 rounded-lg border px-3 text-sm">Add guest</button></div><div id="guest-rows" class="mt-2 space-y-2"></div></div>
+        <p class="text-xs text-[#6B6560]">Changing the guest roster resets RSVP statuses. Removing a responded invitation requires the explicit delete action.</p>
+        <p id="form-error" class="hidden text-sm text-red-700" role="alert"></p>
+        <button type="submit" class="min-h-12 w-full rounded-xl bg-[#1C1917] px-4 py-3 text-sm font-bold text-white">Save invitation</button>
+      </form>
+    </dialog>
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>('#invitation-dialog');
+      const form = document.querySelector<HTMLFormElement>('#invitation-form');
+      const guestRows = document.querySelector<HTMLElement>('#guest-rows');
+      const formError = document.querySelector<HTMLElement>('#form-error');
+      const labels = { not_prepared: 'Not prepared', prepared: 'Prepared', manual_link_opened: 'Manual link opened', marked_sent: 'Marked sent' };
+
+      function addGuestRow(guest = { id: '', fullName: '', type: 'adult' }) {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-[1fr_6rem_2.5rem] gap-2';
+        row.dataset.guestId = guest.id;
+        row.innerHTML = '<input aria-label="Guest name" required maxlength="120" class="min-h-11 min-w-0 rounded-xl border border-[#E8E3DC] px-3 text-sm" placeholder="Full name"><select aria-label="Guest type" class="min-h-11 rounded-xl border border-[#E8E3DC] px-2 text-sm"><option value="adult">Adult</option><option value="child">Child</option></select><button type="button" aria-label="Remove guest" class="rounded-xl border text-lg">×</button>';
+        row.querySelector('input').value = guest.fullName;
+        row.querySelector('select').value = guest.type;
+        row.querySelector('button').addEventListener('click', () => row.remove());
+        guestRows.append(row);
+      }
+
+      function openForm(invitation) {
+        form.reset(); guestRows.replaceChildren(); formError.classList.add('hidden');
+        const fields = form.elements;
+        fields.namedItem('id').value = invitation?.id || '';
+        fields.namedItem('groupName').value = invitation?.groupName || '';
+        fields.namedItem('primaryContactName').value = invitation?.primaryContactName || '';
+        fields.namedItem('phoneE164').value = invitation?.phoneE164 || '';
+        fields.namedItem('maxPasses').value = invitation?.maxPasses || 1;
+        fields.namedItem('token').value = invitation?.token || '';
+        document.querySelector('#form-title').textContent = invitation ? 'Edit invitation' : 'Create invitation';
+        (invitation?.guests || [{ fullName: '', type: 'adult', id: '' }]).forEach(addGuestRow);
+        dialog.showModal();
+      }
+
+      document.querySelector('#create-invitation').addEventListener('click', () => openForm());
+      document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+      document.querySelector('#add-guest').addEventListener('click', () => addGuestRow());
+
+      async function updateMessage(card, action, kind) {
+        const response = await fetch(`/api/admin/invitations/${card.dataset.invitationId}/message`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, kind }) });
+        if (!response.ok) { const result = await response.json().catch(() => ({})); alert(result.error || 'Unable to update message workflow.'); return; }
+        window.location.reload();
+      }
+
+      document.querySelectorAll('[data-edit]').forEach((button) => button.addEventListener('click', () => openForm(JSON.parse(button.closest('[data-invitation-card]').dataset.invitation))));
+      document.querySelectorAll('[data-delete]').forEach((button) => button.addEventListener('click', async () => {
+        const card = button.closest('[data-invitation-card]');
+        const invitation = JSON.parse(card.dataset.invitation);
+        if (!confirm(`Delete ${invitation.groupName}? This permanently removes the invitation and its RSVP.`)) return;
+        const response = await fetch(`/api/admin/invitations/${invitation.id}`, { method: 'DELETE' });
+        if (!response.ok) { alert((await response.json().catch(() => ({}))).error || 'Unable to delete invitation.'); return; }
+        window.location.reload();
+      }));
+
+      document.querySelectorAll('[data-message-action]').forEach((button) => button.addEventListener('click', () => updateMessage(button.closest('[data-invitation-card]'), button.dataset.messageAction, button.dataset.messageKind || 'initial_invitation')));
+      document.querySelectorAll('[data-manual-link]').forEach((link) => link.addEventListener('click', () => updateMessage(link.closest('[data-invitation-card]'), 'open_manual_link', link.dataset.messageKind || 'initial_invitation')));
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        const guests = [...guestRows.children].map((row) => ({ id: row.dataset.guestId || undefined, fullName: row.querySelector('input').value, type: row.querySelector('select').value }));
+        const payload = Object.fromEntries(['groupName', 'primaryContactName', 'phoneE164', 'maxPasses', 'token'].map((name) => [name, fields.get(name)]));
+        payload.maxPasses = Number(payload.maxPasses); payload.guests = guests;
+        const id = fields.get('id');
+        const response = await fetch(id ? `/api/admin/invitations/${id}` : '/api/admin/invitations', { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!response.ok) { formError.textContent = (await response.json().catch(() => ({}))).error || 'Unable to save invitation.'; formError.classList.remove('hidden'); return; }
+        window.location.reload();
+      });
+
+      document.querySelector('#logout').addEventListener('click', async () => { await fetch('/api/admin/logout', { method: 'POST' }); window.location.assign('/admin/login'); });
+    </script>
+  </body>
+</html>

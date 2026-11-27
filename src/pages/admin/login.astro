@@ -1,0 +1,47 @@
+---
+import '../../styles/global.css';
+export const prerender = false;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin login · Nelson & Mayra</title>
+  </head>
+  <body class="min-h-screen bg-[#FDFBF7] px-4 py-8 text-[#1C1917] font-sans">
+    <main class="mx-auto flex min-h-[80vh] max-w-md items-center">
+      <form id="login-form" class="w-full space-y-5 rounded-3xl border border-[#E8E3DC] bg-white p-6 shadow-sm sm:p-8">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#C5A880]">Admin</span>
+          <h1 class="mt-2 font-serif text-3xl">Sign in</h1>
+          <p class="mt-2 text-sm text-[#6B6560]">Enter the shared admin passcode to manage invitations.</p>
+        </div>
+        <label class="block text-sm font-semibold" for="passcode">Admin passcode
+          <input id="passcode" name="passcode" type="password" autocomplete="current-password" required class="mt-2 min-h-12 w-full rounded-xl border border-[#E8E3DC] px-4 text-base" />
+        </label>
+        <p id="login-error" class="hidden text-sm text-red-700" role="alert"></p>
+        <button class="min-h-12 w-full rounded-xl bg-[#1C1917] px-4 py-3 text-sm font-bold text-white" type="submit">Continue</button>
+      </form>
+    </main>
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#login-form');
+      const error = document.querySelector<HTMLElement>('#login-error');
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const passcode = new FormData(form).get('passcode');
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode }),
+        });
+        if (!response.ok) {
+          error!.textContent = (await response.json().catch(() => ({}))).error || 'Unable to sign in.';
+          error!.classList.remove('hidden');
+          return;
+        }
+        window.location.assign('/admin');
+      });
+    </script>
+  </body>
+</html>
