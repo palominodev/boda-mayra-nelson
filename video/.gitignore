@@ -1,0 +1,15 @@
+# Media and renders never enter git: they are large and reproducible from the project file.
+proyectos/*/01-footage/*
+proyectos/*/02-audio/*
+proyectos/*/04-exports/*
+# The empty skeleton stays tracked.
+!proyectos/_plantilla/**
+# DaVinci Resolve caches, optimized media and autosaves
+**/Cache/
+**/Optimized Media/
+**/Proxy/
+**/Gallery/
+*.drd
+# OS junk
+.DS_Store
+Thumbs.db
