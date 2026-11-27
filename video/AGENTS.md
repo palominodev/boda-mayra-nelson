@@ -6,7 +6,7 @@ Post-wedding film of Nelson & Mayra (2026-11-21). Everything for editing lives h
 
 - Tokens and rules: `design/system.md` (synced from `src/styles/global.css` and `INDEX_UI.md`).
 - Video directions and pieces: `design/marca-video/` (Gentle Design canvas, `design/<slug>/`).
-- Editor-facing docs: `video/_marca/` (paleta, tipografía, logotipo, piezas).
+- Editor-facing docs: `video/_marca/` (paleta, tipografía, logotipo, piezas) and `video/_marca/editor.md`, which reconciles the editor choice.
 
 Use the landing tokens (`--color-paper` … `--color-line`, `--font-display`, `--font-body`). The legacy `--color-warm-*` / champagne set belongs to `/en-vivo` and the admin pages and is not the wedding brand.
 
@@ -19,6 +19,6 @@ Use the landing tokens (`--color-paper` … `--color-line`, `--font-display`, `-
 ## Rules
 
 - Target formats: 16:9 (1920×1080) and 9:16 (1080×1920) with platform safe areas (see `design/marca-video/`).
-- Editor: DaVinci Resolve. Nothing gets installed by an agent without an explicit request.
+- Editor: Kdenlive on this machine (its GPU cannot run DaVinci Resolve); Resolve stays for another machine with the `video/_marca/` kit. See `video/_marca/editor.md`. Nothing gets installed by an agent without an explicit request.
 - Prefer SVG and PNG with alpha for titles so they drop onto the timeline; keep editable sources (HTML/SVG) next to the exports.
 - Do not write outside this repository for this work.
